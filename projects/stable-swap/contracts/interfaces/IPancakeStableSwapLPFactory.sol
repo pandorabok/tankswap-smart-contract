@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.10;
 
-interface IPancakeStableSwapLPFactory {
+interface ITankStableSwapLPFactory {
     function createSwapLP(
         address _tokenA,
         address _tokenB,

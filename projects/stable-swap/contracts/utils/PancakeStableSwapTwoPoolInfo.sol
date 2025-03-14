@@ -1,32 +1,32 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.10;
 import "@openzeppelin-4.5.0/contracts/token/ERC20/utils/SafeERC20.sol";
-import "../interfaces/IPancakeStableSwap.sol";
+import "../interfaces/ITankStableSwap.sol";
 
-contract PancakeStableSwapTwoPoolInfo {
+contract TankStableSwapTwoPoolInfo {
     uint256 public constant N_COINS = 2;
     uint256 public constant FEE_DENOMINATOR = 1e10;
     uint256 public constant PRECISION = 1e18;
 
     function token(address _swap) public view returns (IERC20) {
-        return IERC20(IPancakeStableSwap(_swap).token());
+        return IERC20(ITankStableSwap(_swap).token());
     }
 
     function balances(address _swap) public view returns (uint256[N_COINS] memory swapBalances) {
         for (uint256 i = 0; i < N_COINS; i++) {
-            swapBalances[i] = IPancakeStableSwap(_swap).balances(i);
+            swapBalances[i] = ITankStableSwap(_swap).balances(i);
         }
     }
 
     function RATES(address _swap) public view returns (uint256[N_COINS] memory swapRATES) {
         for (uint256 i = 0; i < N_COINS; i++) {
-            swapRATES[i] = IPancakeStableSwap(_swap).RATES(i);
+            swapRATES[i] = ITankStableSwap(_swap).RATES(i);
         }
     }
 
     function PRECISION_MUL(address _swap) public view returns (uint256[N_COINS] memory swapPRECISION_MUL) {
         for (uint256 i = 0; i < N_COINS; i++) {
-            swapPRECISION_MUL[i] = IPancakeStableSwap(_swap).PRECISION_MUL(i);
+            swapPRECISION_MUL[i] = ITankStableSwap(_swap).PRECISION_MUL(i);
         }
     }
 
@@ -35,7 +35,7 @@ contract PancakeStableSwapTwoPoolInfo {
         uint256[N_COINS] memory amounts;
 
         for (uint256 i = 0; i < N_COINS; i++) {
-            uint256 value = (IPancakeStableSwap(_swap).balances(i) * _amount) / total_supply;
+            uint256 value = (ITankStableSwap(_swap).balances(i) * _amount) / total_supply;
             amounts[i] = value;
         }
         return amounts;
@@ -54,7 +54,7 @@ contract PancakeStableSwapTwoPoolInfo {
         view
         returns (uint256)
     {
-        IPancakeStableSwap swap = IPancakeStableSwap(_swap);
+        ITankStableSwap swap = ITankStableSwap(_swap);
         uint256[N_COINS] memory fees;
         uint256 _fee = (swap.fee() * N_COINS) / (4 * (N_COINS - 1));
         uint256 amp = swap.A();
@@ -115,7 +115,7 @@ contract PancakeStableSwapTwoPoolInfo {
         view
         returns (uint256[N_COINS] memory liquidityFee)
     {
-        IPancakeStableSwap swap = IPancakeStableSwap(_swap);
+        ITankStableSwap swap = ITankStableSwap(_swap);
         uint256 _fee = (swap.fee() * N_COINS) / (4 * (N_COINS - 1));
         uint256 _admin_fee = swap.admin_fee();
         uint256 amp = swap.A();
@@ -162,7 +162,7 @@ contract PancakeStableSwapTwoPoolInfo {
         view
         returns (uint256[N_COINS] memory liquidityFee)
     {
-        IPancakeStableSwap swap = IPancakeStableSwap(_swap);
+        ITankStableSwap swap = ITankStableSwap(_swap);
         uint256 _fee = (swap.fee() * N_COINS) / (4 * (N_COINS - 1));
         uint256 _admin_fee = swap.admin_fee();
         uint256 amp = swap.A();
@@ -239,7 +239,7 @@ contract PancakeStableSwapTwoPoolInfo {
         uint256 x,
         uint256[N_COINS] memory xp_
     ) internal view returns (uint256) {
-        IPancakeStableSwap swap = IPancakeStableSwap(_swap);
+        ITankStableSwap swap = ITankStableSwap(_swap);
         uint256 amp = swap.A();
         uint256 D = get_D(xp_, amp);
         uint256 c = D;
@@ -286,7 +286,7 @@ contract PancakeStableSwapTwoPoolInfo {
         uint256 j,
         uint256 dx
     ) external view returns (uint256 exFee, uint256 exAdminFee) {
-        IPancakeStableSwap swap = IPancakeStableSwap(_swap);
+        ITankStableSwap swap = ITankStableSwap(_swap);
 
         uint256[N_COINS] memory old_balances = balances(_swap);
         uint256[N_COINS] memory xp = _xp_mem(_swap, old_balances);
@@ -307,7 +307,7 @@ contract PancakeStableSwapTwoPoolInfo {
     function _xp(address _swap) internal view returns (uint256[N_COINS] memory result) {
         result = RATES(_swap);
         for (uint256 i = 0; i < N_COINS; i++) {
-            result[i] = (result[i] * IPancakeStableSwap(_swap).balances(i)) / PRECISION;
+            result[i] = (result[i] * ITankStableSwap(_swap).balances(i)) / PRECISION;
         }
     }
 
@@ -369,7 +369,7 @@ contract PancakeStableSwapTwoPoolInfo {
         uint256 _token_amount,
         uint256 i
     ) internal view returns (uint256, uint256) {
-        IPancakeStableSwap swap = IPancakeStableSwap(_swap);
+        ITankStableSwap swap = ITankStableSwap(_swap);
         uint256 amp = swap.A();
         uint256 _fee = (swap.fee() * N_COINS) / (4 * (N_COINS - 1));
         uint256[N_COINS] memory precisions = PRECISION_MUL(_swap);
@@ -403,7 +403,7 @@ contract PancakeStableSwapTwoPoolInfo {
         uint256 _token_amount,
         uint256 i
     ) external view returns (uint256 adminFee) {
-        IPancakeStableSwap swap = IPancakeStableSwap(_swap);
+        ITankStableSwap swap = ITankStableSwap(_swap);
         (, uint256 dy_fee) = _calc_withdraw_one_coin(_swap, _token_amount, i);
         adminFee = (dy_fee * swap.admin_fee()) / FEE_DENOMINATOR;
     }
@@ -415,7 +415,7 @@ contract PancakeStableSwapTwoPoolInfo {
         uint256 dy,
         uint256 max_dx
     ) external view returns (uint256) {
-        IPancakeStableSwap swap = IPancakeStableSwap(_swap);
+        ITankStableSwap swap = ITankStableSwap(_swap);
         uint256[N_COINS] memory old_balances = balances(_swap);
         uint256[N_COINS] memory xp = _xp_mem(_swap, old_balances);
 

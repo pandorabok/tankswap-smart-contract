@@ -2,9 +2,9 @@
 pragma solidity ^0.8.10;
 
 import "@openzeppelin-4.5.0/contracts/access/Ownable.sol";
-import "./PancakeStableSwapThreePool.sol";
+import "./TankStableSwapThreePool.sol";
 
-contract PancakeStableSwapThreePoolDeployer is Ownable {
+contract TankStableSwapThreePoolDeployer is Ownable {
     uint256 public constant N_COINS = 3;
 
     /**
@@ -71,13 +71,13 @@ contract PancakeStableSwapThreePoolDeployer is Ownable {
         (address t0, address t1, address t2) = sortTokens(_tokenA, _tokenB, _tokenC);
         address[N_COINS] memory coins = [t0, t1, t2];
         // create swap contract
-        bytes memory bytecode = type(PancakeStableSwapThreePool).creationCode;
+        bytes memory bytecode = type(TankStableSwapThreePool).creationCode;
         bytes32 salt = keccak256(abi.encodePacked(t0, t1, t2, msg.sender, block.timestamp, block.chainid));
         address swapContract;
         assembly {
             swapContract := create2(0, add(bytecode, 32), mload(bytecode), salt)
         }
-        PancakeStableSwapThreePool(swapContract).initialize(coins, _A, _fee, _admin_fee, _admin, _LP);
+        TankStableSwapThreePool(swapContract).initialize(coins, _A, _fee, _admin_fee, _admin, _LP);
 
         return swapContract;
     }

@@ -1,5 +1,5 @@
-# Pancake Stable Swap
+# Tank Stable Swap
 
 ## Description
 
-Pancakeswap Stable Swap.
+Tankswap Stable Swap.

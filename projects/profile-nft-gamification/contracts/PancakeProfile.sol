@@ -10,11 +10,11 @@ import "@openzeppelin/contracts/token/ERC721/ERC721Holder.sol";
 import "bsc-library/contracts/IBEP20.sol";
 import "bsc-library/contracts/SafeBEP20.sol";
 
-/** @title PancakeProfile.
+/** @title TankProfile.
  * @notice It is a contract for users to bind their address
  * to a customizable profile by depositing a NFT.
  */
-contract PancakeProfile is AccessControl, ERC721Holder {
+contract TankProfile is AccessControl, ERC721Holder {
     using Counters for Counters.Counter;
     using SafeBEP20 for IBEP20;
     using SafeMath for uint256;

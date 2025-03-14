@@ -1,6 +1,6 @@
-# PancakeBunnies (WIP)
+# TankBunnies (WIP)
 
-This document explains how the `PancakeBunnies` contract works.
+This document explains how the `TankBunnies` contract works.
 
 ## 1. Variables
 
@@ -14,7 +14,7 @@ This document explains how the `PancakeBunnies` contract works.
 #### String
 
 - `baseURI`: "ipfs://"
-- `name`: "Pancake Bunnies"
+- `name`: "Tank Bunnies"
 - `symbol`: "PB"
 
 ### Private variables

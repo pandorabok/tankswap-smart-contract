@@ -8,7 +8,7 @@
       },
       {
         "internalType": "address",
-        "name": "_pancakeRouter",
+        "name": "_tankRouter",
         "type": "address"
       },
       {
@@ -388,10 +388,10 @@
   },
   {
     "inputs": [],
-    "name": "pancakeRouter",
+    "name": "tankRouter",
     "outputs": [
       {
-        "internalType": "contract IPancakeRouter02",
+        "internalType": "contract ITankRouter02",
         "name": "",
         "type": "address"
       }

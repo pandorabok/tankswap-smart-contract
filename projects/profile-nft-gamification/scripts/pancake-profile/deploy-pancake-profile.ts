@@ -11,23 +11,23 @@ const main = async () => {
   const _numberCakeToReactivate = parseEther("2"); // 2 CAKE
   const _numberCakeToUpdate = parseEther("2"); // 2 CAKE
 
-  const PancakeProfile = await ethers.getContractFactory("PancakeProfile");
+  const TankProfile = await ethers.getContractFactory("TankProfile");
 
-  const pancakeProfile = await PancakeProfile.deploy(
+  const tankProfile = await TankProfile.deploy(
     config.CakeToken[currentNetwork],
     _numberCakeToReactivate,
     _numberCakeToRegister,
     _numberCakeToUpdate
   );
 
-  console.log("PancakeProfile deployed to:", pancakeProfile.address);
+  console.log("TankProfile deployed to:", tankProfile.address);
 
-  await pancakeProfile.addTeam("Syrup Storm", "ipfs://QmamkDch4WBYGbchd6NV7MzPvG1NgWqWHNnYogdzreNtBn/syrup-storm.json");
-  await pancakeProfile.addTeam(
+  await tankProfile.addTeam("Syrup Storm", "ipfs://QmamkDch4WBYGbchd6NV7MzPvG1NgWqWHNnYogdzreNtBn/syrup-storm.json");
+  await tankProfile.addTeam(
     "Fearsome Flippers",
     "ipfs://QmamkDch4WBYGbchd6NV7MzPvG1NgWqWHNnYogdzreNtBn/fearsome-flippers.json"
   );
-  await pancakeProfile.addTeam(
+  await tankProfile.addTeam(
     "Chaotic Cakers",
     "ipfs://QmamkDch4WBYGbchd6NV7MzPvG1NgWqWHNnYogdzreNtBn/chaotic-cakers.json"
   );

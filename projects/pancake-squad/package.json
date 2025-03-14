@@ -1,7 +1,7 @@
 {
-  "name": "pancake-squad",
+  "name": "tank-squad",
   "version": "1.0.0",
-  "description": "PancakeSwap Squad NFT Collection",
+  "description": "TankSwap Squad NFT Collection",
   "main": "index.js",
   "license": "MIT",
   "private": true,

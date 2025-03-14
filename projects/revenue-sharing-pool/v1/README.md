@@ -1,6 +1,6 @@
-# Pancake Revenue Sharing Pool V1
+# Tank Revenue Sharing Pool V1
 
 ## Description
 
-Pancake Revenue Sharing Pool V1.
+Tank Revenue Sharing Pool V1.
 

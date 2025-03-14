@@ -1,6 +1,6 @@
 {
-    "name": "pancake-revenue-sharing-pool-v1",
-    "description": "Pancake Revenue Sharing Pool V1",
+    "name": "tank-revenue-sharing-pool-v1",
+    "description": "Tank Revenue Sharing Pool V1",
     "main": "index.js",
     "version": "1.0.0",
     "license": "MIT",

@@ -84,7 +84,7 @@
   },
   {
     "inputs": [],
-    "name": "pancakeSwapLottery",
+    "name": "tankSwapLottery",
     "outputs": [
       {
         "internalType": "address",
@@ -119,7 +119,7 @@
     "inputs": [
       {
         "internalType": "address",
-        "name": "_pancakeSwapLottery",
+        "name": "_tankSwapLottery",
         "type": "address"
       }
     ],

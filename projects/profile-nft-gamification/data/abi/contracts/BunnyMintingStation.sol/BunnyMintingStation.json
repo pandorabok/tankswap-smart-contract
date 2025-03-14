@@ -2,8 +2,8 @@
   {
     "inputs": [
       {
-        "internalType": "contract PancakeBunnies",
-        "name": "_pancakeBunnies",
+        "internalType": "contract TankBunnies",
+        "name": "_tankBunnies",
         "type": "address"
       }
     ],
@@ -259,10 +259,10 @@
   },
   {
     "inputs": [],
-    "name": "pancakeBunnies",
+    "name": "tankBunnies",
     "outputs": [
       {
-        "internalType": "contract PancakeBunnies",
+        "internalType": "contract TankBunnies",
         "name": "",
         "type": "address"
       }

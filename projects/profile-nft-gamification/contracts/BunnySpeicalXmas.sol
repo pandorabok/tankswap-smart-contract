@@ -3,17 +3,17 @@ pragma solidity ^0.6.12;
 
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/math/SafeMath.sol";
-import {IPancakeProfile} from "./interfaces/IPancakeProfile.sol";
+import {ITankProfile} from "./interfaces/ITankProfile.sol";
 import "./BunnyMintingStation.sol";
 
 contract BunnySpecialXmas is Ownable {
     BunnyMintingStation public immutable bunnyMintingStation;
-    IPancakeProfile public immutable pancakeProfile;
+    ITankProfile public immutable tankProfile;
 
     uint256 public endBlock; // End of the distribution
 
-    // Pancake Profile points threshold
-    uint256 public pancakeProfileThresholdPoints;
+    // Tank Profile points threshold
+    uint256 public tankProfileThresholdPoints;
 
     uint8 public immutable nftId; // Nft can be minted
     string public tokenURI; // Nft token URI
@@ -22,27 +22,27 @@ contract BunnySpecialXmas is Ownable {
 
     event BunnyMint(address indexed to, uint256 indexed tokenId, uint8 indexed bunnyId);
     event NewEndBlock(uint256 endBlock);
-    event NewPancakeProfileThresholdPoints(uint256 thresholdPoints);
+    event NewTankProfileThresholdPoints(uint256 thresholdPoints);
     event NewTokenURI(string tokenURI);
 
     /**
      * @notice It initializes the contract.
      * @param _bunnyMintingStationAddress: BunnyMintingStation address
-     * @param _pancakeProfileAddress: PancakeProfile address
-     * @param _pancakeProfileThresholdPoints: User points threshold for mint NFT
+     * @param _tankProfileAddress: TankProfile address
+     * @param _tankProfileThresholdPoints: User points threshold for mint NFT
      * @param _nftId: Nft can be minted
      * @param _endBlock: the end of the block
      */
     constructor(
         address _bunnyMintingStationAddress,
-        address _pancakeProfileAddress,
-        uint256 _pancakeProfileThresholdPoints,
+        address _tankProfileAddress,
+        uint256 _tankProfileThresholdPoints,
         uint8 _nftId,
         uint256 _endBlock
     ) public {
         bunnyMintingStation = BunnyMintingStation(_bunnyMintingStationAddress);
-        pancakeProfile = IPancakeProfile(_pancakeProfileAddress);
-        pancakeProfileThresholdPoints = _pancakeProfileThresholdPoints;
+        tankProfile = ITankProfile(_tankProfileAddress);
+        tankProfileThresholdPoints = _tankProfileThresholdPoints;
         nftId = _nftId;
         endBlock = _endBlock;
     }
@@ -61,8 +61,8 @@ contract BunnySpecialXmas is Ownable {
      * @dev Only callable by owner.
      */
     function updateThresholdPoints(uint256 _newThresholdPoints) external onlyOwner {
-        pancakeProfileThresholdPoints = _newThresholdPoints;
-        emit NewPancakeProfileThresholdPoints(_newThresholdPoints);
+        tankProfileThresholdPoints = _newThresholdPoints;
+        emit NewTankProfileThresholdPoints(_newThresholdPoints);
     }
 
     /**
@@ -90,13 +90,13 @@ contract BunnySpecialXmas is Ownable {
      * @notice Check if user can claim NFT.
      */
     function canClaim(address _userAddress) public view returns (bool) {
-        (, uint256 numberUserPoints, , , , bool active) = pancakeProfile.getUserProfile(_userAddress);
+        (, uint256 numberUserPoints, , , , bool active) = tankProfile.getUserProfile(_userAddress);
         // If user is able to mint this NFT
         if (
             !hasClaimed[_userAddress] &&
             block.number < endBlock &&
             active &&
-            numberUserPoints >= pancakeProfileThresholdPoints
+            numberUserPoints >= tankProfileThresholdPoints
         ) {
             return true;
         }

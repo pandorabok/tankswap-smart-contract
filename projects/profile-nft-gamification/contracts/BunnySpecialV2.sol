@@ -7,7 +7,7 @@ import "bsc-library/contracts/IBEP20.sol";
 import "bsc-library/contracts/SafeBEP20.sol";
 
 import "./BunnyMintingStation.sol";
-import "./PancakeProfile.sol";
+import "./TankProfile.sol";
 
 /** @title BunnySpecialV2.
  * @notice It is a contract for users to mint exclusive Easter
@@ -18,7 +18,7 @@ contract BunnySpecialV2 is Ownable {
     using SafeMath for uint256;
 
     BunnyMintingStation public bunnyMintingStation;
-    PancakeProfile public pancakeProfile;
+    TankProfile public tankProfile;
 
     IBEP20 public cakeToken;
 
@@ -47,13 +47,13 @@ contract BunnySpecialV2 is Ownable {
     constructor(
         BunnyMintingStation _bunnyMintingStation,
         IBEP20 _cakeToken,
-        PancakeProfile _pancakeProfile,
+        TankProfile _tankProfile,
         uint256 _thresholdUser,
         uint256 _endBlock
     ) public {
         bunnyMintingStation = _bunnyMintingStation;
         cakeToken = _cakeToken;
-        pancakeProfile = _pancakeProfile;
+        tankProfile = _tankProfile;
         thresholdUser = _thresholdUser;
         endBlock = _endBlock;
     }
@@ -74,7 +74,7 @@ contract BunnySpecialV2 is Ownable {
         uint256 userTeamId;
         bool isUserActive;
 
-        (userId, , userTeamId, , , isUserActive) = pancakeProfile.getUserProfile(senderAddress);
+        (userId, , userTeamId, , , isUserActive) = tankProfile.getUserProfile(senderAddress);
 
         require(userId < thresholdUser, "ERR_USER_NOT_ELIGIBLE");
         require(isUserActive, "ERR_USER_NOT_ACTIVE");
@@ -135,11 +135,11 @@ contract BunnySpecialV2 is Ownable {
         if (hasClaimed[_userAddress]) {
             return false;
         } else {
-            if (!pancakeProfile.getUserStatus(_userAddress)) {
+            if (!tankProfile.getUserStatus(_userAddress)) {
                 return false;
             } else {
                 uint256 userId;
-                (userId, , , , , ) = pancakeProfile.getUserProfile(_userAddress);
+                (userId, , , , , ) = tankProfile.getUserProfile(_userAddress);
 
                 if (userId < thresholdUser) {
                     return true;

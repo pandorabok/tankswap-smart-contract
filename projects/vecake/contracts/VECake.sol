@@ -73,10 +73,10 @@ contract VECake is Ownable, ReentrancyGuard {
     }
 
     // When user delegated their locked cake to delegator from cake pool, the locked cake will permanently locked in the cake pool, which is equivalent to burn it.
-    // And pancake team will inject cake to the delegator from the burning part which was originally intended to be burned in the future.
+    // And tank team will inject cake to the delegator from the burning part which was originally intended to be burned in the future.
     struct Delegator {
         uint104 delegatedCakeAmount; // The total cake amount delegated from cake pool.
-        uint104 notInjectedCakeAmount; // The cake amount which pancake have not injected to the delegator.
+        uint104 notInjectedCakeAmount; // The cake amount which tank have not injected to the delegator.
         uint40 limitTimestampForEarlyWithdraw; // Delegator can not call earlyWithdraw before limit timestamp.
         uint8 isDelegator; // 0: Not delegator , 1: Delegator
     }
@@ -174,7 +174,7 @@ contract VECake is Ownable, ReentrancyGuard {
         _;
     }
 
-    // If you wish to build on top of VECAKE, contact our BD team via: https://docs.pancakeswap.finance/ecosystem-and-partnerships/business-partnerships for whitelisting
+    // If you wish to build on top of VECAKE, contact our BD team via: https://docs.tankswap.finance/ecosystem-and-partnerships/business-partnerships for whitelisting
     modifier onlyEOAorWhitelisted() {
         if (!whitelistedCallers[msg.sender]) {
             require(msg.sender == tx.origin, "! eoa or wl");

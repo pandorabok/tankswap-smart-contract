@@ -6,13 +6,13 @@ import { parseEther } from "ethers/lib/utils";
 const NFTSale = artifacts.require("NFTSale");
 const MockVRFCoordinator = artifacts.require("./test/MockVRFCoordinator");
 
-const PancakeSquad = artifacts.require("PancakeSquad");
+const TankSquad = artifacts.require("TankSquad");
 const MockERC20 = artifacts.require("./test/MockERC20");
 const MockERC721 = artifacts.require("./test/MockERC721");
-const PancakeProfile = artifacts.require("./test/MockPancakeProfile");
+const TankProfile = artifacts.require("./test/MockTankProfile");
 
-contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) => {
-  let mockCake, fakeCake, mockPancakeBunnies, nftSale, pancakeProfile, pancakeSquad;
+contract("Tank Squad", ([owner, operator, alice, bob, carol, david, erin]) => {
+  let mockCake, fakeCake, mockTankBunnies, nftSale, tankProfile, tankSquad;
   let maxSupply;
   let maxReserveSupply;
   let mockURI;
@@ -28,25 +28,25 @@ contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) =>
     let amount = parseEther("10000");
 
     // Token setup
-    mockCake = await MockERC20.new("PancakeSwap", "Cake", amount, { from: owner });
+    mockCake = await MockERC20.new("TankSwap", "Cake", amount, { from: owner });
     fakeCake = await MockERC20.new("FakeSwap", "Fake", amount, { from: owner });
     mockLink = await MockERC20.new("MockLink", "LINK", amount, { from: owner });
 
-    // Pancake Bunnies / Profile setup
-    mockPancakeBunnies = await MockERC721.new("Pancake Bunnies", "PB", { from: owner });
-    pancakeProfile = await PancakeProfile.new(mockCake.address, parseEther("2"), parseEther("1"), parseEther("2"), {
+    // Tank Bunnies / Profile setup
+    mockTankBunnies = await MockERC721.new("Tank Bunnies", "PB", { from: owner });
+    tankProfile = await TankProfile.new(mockCake.address, parseEther("2"), parseEther("1"), parseEther("2"), {
       from: owner,
     });
 
-    await pancakeProfile.addTeam("1st Team", "Be a Chef!", { from: owner });
-    await pancakeProfile.addNftAddress(mockPancakeBunnies.address, { from: owner });
+    await tankProfile.addTeam("1st Team", "Be a Chef!", { from: owner });
+    await tankProfile.addNftAddress(mockTankBunnies.address, { from: owner });
 
     maxSupply = "100";
     maxReserveSupply = "10";
     pricePerTicket = parseEther("1").toString(); // 1 CAKE
 
-    // Deploy PancakeSquad
-    pancakeSquad = await PancakeSquad.new("Pancake Squad", "PSQ", maxSupply, {
+    // Deploy TankSquad
+    tankSquad = await TankSquad.new("Tank Squad", "PSQ", maxSupply, {
       from: owner,
     });
 
@@ -55,11 +55,11 @@ contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) =>
 
     // Deploy NFTSale contract
     nftSale = await NFTSale.new(
-      pancakeSquad.address,
+      tankSquad.address,
       maxReserveSupply,
       pricePerTicket,
       mockCake.address,
-      pancakeProfile.address,
+      tankProfile.address,
       operator,
       mockVRF.address,
       mockLink.address,
@@ -70,20 +70,20 @@ contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) =>
     let i = 0;
 
     for (let user of [alice, bob, carol, david]) {
-      await mockPancakeBunnies.mint({ from: user });
-      await mockPancakeBunnies.setApprovalForAll(pancakeProfile.address, true, { from: user });
+      await mockTankBunnies.mint({ from: user });
+      await mockTankBunnies.setApprovalForAll(tankProfile.address, true, { from: user });
       await mockCake.mintTokens(amount, { from: user });
-      await mockCake.approve(pancakeProfile.address, constants.MAX_UINT256, { from: user });
+      await mockCake.approve(tankProfile.address, constants.MAX_UINT256, { from: user });
       await mockCake.approve(nftSale.address, constants.MAX_UINT256, { from: user });
-      await pancakeProfile.createProfile("1", mockPancakeBunnies.address, i.toString(), { from: user });
+      await tankProfile.createProfile("1", mockTankBunnies.address, i.toString(), { from: user });
       i++;
     }
 
     // Change sale contract from the VRF
     await mockVRF.changeNFTSaleContract(nftSale.address, { from: owner });
 
-    // Transfer owner of the PancakeSquad
-    await pancakeSquad.transferOwnership(nftSale.address, { from: owner });
+    // Transfer owner of the TankSquad
+    await tankSquad.transferOwnership(nftSale.address, { from: owner });
 
     mockURI = "ipfs://qwertyuiop/";
 
@@ -460,7 +460,7 @@ contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) =>
     });
 
     it("Cannot change ownership outside of the claim phase", async () => {
-      await expectRevert(nftSale.changeOwnershipPancakeSquad(owner, { from: owner }), "Status: Must be in claim");
+      await expectRevert(nftSale.changeOwnershipTankSquad(owner, { from: owner }), "Status: Must be in claim");
     });
 
     it("Admin draws randomness", async () => {
@@ -489,7 +489,7 @@ contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) =>
       const result = await nftSale.mint(["10"], { from: alice });
       expectEvent(result, "Mint", { user: alice, numberTokens: "1" });
 
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeSquad, "Transfer", {
+      expectEvent.inTransaction(result.receipt.transactionHash, tankSquad, "Transfer", {
         from: constants.ZERO_ADDRESS,
         to: alice,
         tokenId: "21",
@@ -527,7 +527,7 @@ contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) =>
         { from: alice }
       );
 
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeSquad, "Transfer", {
+      expectEvent.inTransaction(result.receipt.transactionHash, tankSquad, "Transfer", {
         from: constants.ZERO_ADDRESS,
         to: alice,
         tokenId: "24",
@@ -559,14 +559,14 @@ contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) =>
         { from: alice }
       );
 
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeSquad, "Transfer", {
+      expectEvent.inTransaction(result.receipt.transactionHash, tankSquad, "Transfer", {
         from: constants.ZERO_ADDRESS,
         to: alice,
         tokenId: "45",
       });
 
-      assert.equal(String(await pancakeSquad.totalSupply()), "41");
-      assert.equal(String(await pancakeSquad.balanceOf(alice)), "41");
+      assert.equal(String(await tankSquad.totalSupply()), "41");
+      assert.equal(String(await tankSquad.balanceOf(alice)), "41");
     });
 
     it("Bob mints all her tickets", async () => {
@@ -575,7 +575,7 @@ contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) =>
         { from: bob }
       );
 
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeSquad, "Transfer", {
+      expectEvent.inTransaction(result.receipt.transactionHash, tankSquad, "Transfer", {
         from: constants.ZERO_ADDRESS,
         to: bob,
         tokenId: "64",
@@ -611,39 +611,39 @@ contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) =>
         { from: bob }
       );
 
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeSquad, "Transfer", {
+      expectEvent.inTransaction(result.receipt.transactionHash, tankSquad, "Transfer", {
         from: constants.ZERO_ADDRESS,
         to: bob,
         tokenId: "82",
       });
 
-      assert.equal(String(await pancakeSquad.ownerOf("83")), bob);
-      assert.equal(String(await pancakeSquad.ownerOf("0")), bob);
-      assert.equal(String(await pancakeSquad.ownerOf("22")), bob);
+      assert.equal(String(await tankSquad.ownerOf("83")), bob);
+      assert.equal(String(await tankSquad.ownerOf("0")), bob);
+      assert.equal(String(await tankSquad.ownerOf("22")), bob);
 
-      assert.equal(String(await pancakeSquad.totalSupply()), "83");
-      assert.equal(String(await pancakeSquad.balanceOf(bob)), "42");
+      assert.equal(String(await tankSquad.totalSupply()), "83");
+      assert.equal(String(await tankSquad.balanceOf(bob)), "42");
     });
 
     it("Carol mints her tickets", async () => {
       const result = await nftSale.mint(["93", "94", "95", "96", "97", "98", "99"], { from: carol });
 
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeSquad, "Transfer", {
+      expectEvent.inTransaction(result.receipt.transactionHash, tankSquad, "Transfer", {
         from: constants.ZERO_ADDRESS,
         to: carol,
         tokenId: "4",
       });
 
-      assert.equal(String(await pancakeSquad.totalSupply()), "90");
-      assert.equal(String(await pancakeSquad.balanceOf(carol)), "7");
+      assert.equal(String(await tankSquad.totalSupply()), "90");
+      assert.equal(String(await tankSquad.balanceOf(carol)), "7");
 
-      assert.equal(String(await pancakeSquad.ownerOf("4")), carol);
-      assert.equal(String(await pancakeSquad.ownerOf("10")), carol);
+      assert.equal(String(await tankSquad.ownerOf("4")), carol);
+      assert.equal(String(await tankSquad.ownerOf("10")), carol);
     });
 
     it("Cannot change ownership unless all tickets are used to mint", async () => {
       await expectRevert(
-        nftSale.changeOwnershipPancakeSquad(owner, { from: owner }),
+        nftSale.changeOwnershipTankSquad(owner, { from: owner }),
         "Operations: All tokens must be minted"
       );
     });
@@ -651,18 +651,18 @@ contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) =>
     it("Operator mints his tickets", async () => {
       const result = await nftSale.mint(["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"], { from: operator });
 
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeSquad, "Transfer", {
+      expectEvent.inTransaction(result.receipt.transactionHash, tankSquad, "Transfer", {
         from: constants.ZERO_ADDRESS,
         to: operator,
         tokenId: "11",
       });
 
-      assert.equal(String(await pancakeSquad.totalSupply()), "100");
-      assert.equal(String(await pancakeSquad.balanceOf(operator)), "10");
-      assert.equal(String(await pancakeSquad.ownerOf("11")), operator);
-      assert.equal(String(await pancakeSquad.ownerOf("20")), operator);
+      assert.equal(String(await tankSquad.totalSupply()), "100");
+      assert.equal(String(await tankSquad.balanceOf(operator)), "10");
+      assert.equal(String(await tankSquad.ownerOf("11")), operator);
+      assert.equal(String(await tankSquad.ownerOf("20")), operator);
 
-      let tokens = await pancakeSquad.tokensOfOwnerBySize(operator, "0", "5");
+      let tokens = await tankSquad.tokensOfOwnerBySize(operator, "0", "5");
 
       assert.equal(tokens[0].length, 5);
       assert.equal(tokens[0][0].toString(), "11");
@@ -672,7 +672,7 @@ contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) =>
       assert.equal(tokens[0][4].toString(), "15");
       assert.equal(tokens[1].toString(), "5");
 
-      tokens = await pancakeSquad.tokensOfOwnerBySize(operator, "5", "10");
+      tokens = await tankSquad.tokensOfOwnerBySize(operator, "5", "10");
 
       assert.equal(tokens[0].length, 5);
       assert.equal(tokens[0][0].toString(), "16");
@@ -684,10 +684,10 @@ contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) =>
     });
 
     it("Token URI works as expected", async () => {
-      await expectRevert(pancakeSquad.tokenURI("100"), "ERC721Metadata: URI query for nonexistent token");
-      assert.equal(await pancakeSquad.tokenURI("11"), mockURI + "11.json");
-      assert.equal(await pancakeSquad.tokenURI("0"), mockURI + "0.json");
-      assert.equal(await pancakeSquad.tokenURI("99"), mockURI + "99.json");
+      await expectRevert(tankSquad.tokenURI("100"), "ERC721Metadata: URI query for nonexistent token");
+      assert.equal(await tankSquad.tokenURI("11"), mockURI + "11.json");
+      assert.equal(await tankSquad.tokenURI("0"), mockURI + "0.json");
+      assert.equal(await tankSquad.tokenURI("99"), mockURI + "99.json");
     });
 
     it("Owner can claim at the end of the sale", async () => {
@@ -698,13 +698,13 @@ contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) =>
 
     it("Owner can lock the contract", async () => {
       const result = await nftSale.lock({ from: owner });
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeSquad, "Lock");
+      expectEvent.inTransaction(result.receipt.transactionHash, tankSquad, "Lock");
     });
 
-    it("Owner can transfer the ownership of PancakeSquad", async () => {
-      const result = await nftSale.changeOwnershipPancakeSquad(owner, { from: owner });
+    it("Owner can transfer the ownership of TankSquad", async () => {
+      const result = await nftSale.changeOwnershipTankSquad(owner, { from: owner });
 
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeSquad, "OwnershipTransferred", {
+      expectEvent.inTransaction(result.receipt.transactionHash, tankSquad, "OwnershipTransferred", {
         previousOwner: nftSale.address,
         newOwner: owner,
       });
@@ -713,16 +713,16 @@ contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) =>
 
   describe("#2 - Functions revert as expected", async () => {
     it("Owner cannot lock twice", async () => {
-      await expectRevert(pancakeSquad.lock({ from: owner }), "Operations: Contract is locked");
+      await expectRevert(tankSquad.lock({ from: owner }), "Operations: Contract is locked");
     });
 
     it("Owner cannot set baseURI if contract is locked", async () => {
-      await expectRevert(pancakeSquad.setBaseURI("ipfs://wrong/", { from: owner }), "Operations: Contract is locked");
+      await expectRevert(tankSquad.setBaseURI("ipfs://wrong/", { from: owner }), "Operations: Contract is locked");
     });
 
     it("Owner cannot mint if token supply is reached", async () => {
-      await expectRevert(pancakeSquad.mint(owner, "1", { from: owner }), "NFT: Total supply reached");
-      await expectRevert(pancakeSquad.mint(owner, "100", { from: owner }), "NFT: Total supply reached");
+      await expectRevert(tankSquad.mint(owner, "1", { from: owner }), "NFT: Total supply reached");
+      await expectRevert(tankSquad.mint(owner, "100", { from: owner }), "NFT: Total supply reached");
     });
 
     it("Operator cannot draw randomness outside of Pending/DrawingRandomness phases", async () => {
@@ -792,10 +792,10 @@ contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) =>
       await expectRevert(nftSale.recoverToken(mockCake.address, { from: owner }), "Operations: Cannot recover CAKE");
     });
 
-    it("Owner can recover token from PancakeSquad", async () => {
-      await fakeCake.transfer(pancakeSquad.address, parseEther("100"), { from: david });
+    it("Owner can recover token from TankSquad", async () => {
+      await fakeCake.transfer(tankSquad.address, parseEther("100"), { from: david });
 
-      const result = await pancakeSquad.recoverToken(fakeCake.address, { from: owner });
+      const result = await tankSquad.recoverToken(fakeCake.address, { from: owner });
 
       expectEvent(result, "TokenRecovery", {
         token: fakeCake.address,
@@ -803,41 +803,41 @@ contract("Pancake Squad", ([owner, operator, alice, bob, carol, david, erin]) =>
       });
 
       expectEvent.inTransaction(result.receipt.transactionHash, fakeCake, "Transfer", {
-        from: pancakeSquad.address,
+        from: tankSquad.address,
         to: owner,
         value: recoveryAmount.toString(),
       });
     });
 
-    it("Owner cannot recover token if balance is zero from PancakeSquad", async () => {
+    it("Owner cannot recover token if balance is zero from TankSquad", async () => {
       await expectRevert(
-        pancakeSquad.recoverToken(fakeCake.address, { from: owner }),
+        tankSquad.recoverToken(fakeCake.address, { from: owner }),
         "Operations: Cannot recover zero balance"
       );
     });
 
     it("Owner functions can only be called by the owner for NFTSale", async () => {
       await expectRevert(
-        pancakeSquad.recoverToken(fakeCake.address, { from: alice }),
+        tankSquad.recoverToken(fakeCake.address, { from: alice }),
         "Ownable: caller is not the owner"
       );
 
-      await expectRevert(pancakeSquad.lock({ from: alice }), "Ownable: caller is not the owner");
+      await expectRevert(tankSquad.lock({ from: alice }), "Ownable: caller is not the owner");
 
-      await expectRevert(pancakeSquad.mint(alice, "100", { from: alice }), "Ownable: caller is not the owner");
+      await expectRevert(tankSquad.mint(alice, "100", { from: alice }), "Ownable: caller is not the owner");
 
-      await expectRevert(pancakeSquad.setBaseURI("ipfs://alice", { from: alice }), "Ownable: caller is not the owner");
+      await expectRevert(tankSquad.setBaseURI("ipfs://alice", { from: alice }), "Ownable: caller is not the owner");
     });
 
     it("Owner functions can only be called by the owner for NFTSale", async () => {
       for (let user of [alice, operator]) {
         await expectRevert(
-          nftSale.changeOwnershipPancakeSquad(alice, { from: user }),
+          nftSale.changeOwnershipTankSquad(alice, { from: user }),
           "Ownable: caller is not the owner"
         );
 
         await expectRevert(
-          nftSale.changeOwnershipPancakeSquad(alice, { from: user }),
+          nftSale.changeOwnershipTankSquad(alice, { from: user }),
           "Ownable: caller is not the owner"
         );
 

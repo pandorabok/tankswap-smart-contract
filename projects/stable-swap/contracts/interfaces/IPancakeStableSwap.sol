@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.10;
 
-interface IPancakeStableSwap {
+interface ITankStableSwap {
     function token() external view returns (address);
 
     function balances(uint256 i) external view returns (uint256);

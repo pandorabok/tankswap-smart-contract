@@ -1,5 +1,5 @@
 {
-  "name": "pancake-cake-vault",
+  "name": "tank-cake-vault",
   "description": "An auto-compounding system for CAKE tokens",
   "main": "index.js",
   "version": "1.0.0",

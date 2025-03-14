@@ -2,9 +2,9 @@
 pragma solidity ^0.8.0;
 
 /**
- * @title IPancakeProfile
+ * @title ITankProfile
  */
-interface IPancakeProfile {
+interface ITankProfile {
     function createProfile(
         uint256 _teamId,
         address _nftAddress,

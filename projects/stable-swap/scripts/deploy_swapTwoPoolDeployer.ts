@@ -11,11 +11,11 @@ async function main() {
     await run("compile");
     console.log("Compiled contracts...");
 
-    const PancakeStableSwapTwoPoolDeployer = await ethers.getContractFactory("PancakeStableSwapTwoPoolDeployer");
-    const pancakeStableSwapTwoPoolDeployer = await PancakeStableSwapTwoPoolDeployer.deploy();
-    await pancakeStableSwapTwoPoolDeployer.deployed();
+    const TankStableSwapTwoPoolDeployer = await ethers.getContractFactory("TankStableSwapTwoPoolDeployer");
+    const tankStableSwapTwoPoolDeployer = await TankStableSwapTwoPoolDeployer.deploy();
+    await tankStableSwapTwoPoolDeployer.deployed();
 
-    console.log("pancakeStableSwapTwoPoolDeployer deployed to:", pancakeStableSwapTwoPoolDeployer.address);
+    console.log("tankStableSwapTwoPoolDeployer deployed to:", tankStableSwapTwoPoolDeployer.address);
   }
 }
 

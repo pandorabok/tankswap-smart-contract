@@ -2,9 +2,9 @@
 pragma solidity ^0.8.10;
 
 import "@openzeppelin-4.5.0/contracts/access/Ownable.sol";
-import "./PancakeStableSwapLP.sol";
+import "./TankStableSwapLP.sol";
 
-contract PancakeStableSwapLPFactory is Ownable {
+contract TankStableSwapLPFactory is Ownable {
     event NewStableSwapLP(address indexed swapLPContract, address tokenA, address tokenB, address tokenC);
 
     constructor() {}
@@ -23,7 +23,7 @@ contract PancakeStableSwapLPFactory is Ownable {
         address _minter
     ) external onlyOwner returns (address) {
         // create LP token
-        bytes memory bytecode = type(PancakeStableSwapLP).creationCode;
+        bytes memory bytecode = type(TankStableSwapLP).creationCode;
         bytes32 salt = keccak256(
             abi.encodePacked(_tokenA, _tokenB, _tokenC, msg.sender, block.timestamp, block.chainid)
         );
@@ -31,7 +31,7 @@ contract PancakeStableSwapLPFactory is Ownable {
         assembly {
             lpToken := create2(0, add(bytecode, 32), mload(bytecode), salt)
         }
-        PancakeStableSwapLP(lpToken).setMinter(_minter);
+        TankStableSwapLP(lpToken).setMinter(_minter);
         emit NewStableSwapLP(lpToken, _tokenA, _tokenB, _tokenC);
         return lpToken;
     }

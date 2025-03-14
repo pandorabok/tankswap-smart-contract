@@ -8,12 +8,12 @@
       },
       {
         "internalType": "address",
-        "name": "_pancakeProfileAddress",
+        "name": "_tankProfileAddress",
         "type": "address"
       },
       {
         "internalType": "uint256",
-        "name": "_pancakeProfileThresholdPoints",
+        "name": "_tankProfileThresholdPoints",
         "type": "uint256"
       },
       {
@@ -78,7 +78,7 @@
         "type": "uint256"
       }
     ],
-    "name": "NewPancakeProfileThresholdPoints",
+    "name": "NewTankProfileThresholdPoints",
     "type": "event"
   },
   {
@@ -212,10 +212,10 @@
   },
   {
     "inputs": [],
-    "name": "pancakeProfile",
+    "name": "tankProfile",
     "outputs": [
       {
-        "internalType": "contract IPancakeProfile",
+        "internalType": "contract ITankProfile",
         "name": "",
         "type": "address"
       }
@@ -225,7 +225,7 @@
   },
   {
     "inputs": [],
-    "name": "pancakeProfileThresholdPoints",
+    "name": "tankProfileThresholdPoints",
     "outputs": [
       {
         "internalType": "uint256",

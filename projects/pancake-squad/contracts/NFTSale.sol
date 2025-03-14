@@ -9,12 +9,12 @@ import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol
 import {EnumerableSet} from "@openzeppelin/contracts/utils/structs/EnumerableSet.sol";
 import {VRFConsumerBase} from "@chainlink/contracts/src/v0.8/VRFConsumerBase.sol";
 
-import {IPancakeProfile} from "./interfaces/IPancakeProfile.sol";
-import {PancakeSquad} from "./PancakeSquad.sol";
+import {ITankProfile} from "./interfaces/ITankProfile.sol";
+import {TankSquad} from "./TankSquad.sol";
 
 /**
- * @title NFTSale for PancakeSquad
- * @notice It distributes the PancakeSquad based on a ticketIds.
+ * @title NFTSale for TankSquad
+ * @notice It distributes the TankSquad based on a ticketIds.
  */
 contract NFTSale is VRFConsumerBase, Ownable, ReentrancyGuard {
     using SafeERC20 for IERC20;
@@ -30,8 +30,8 @@ contract NFTSale is VRFConsumerBase, Ownable, ReentrancyGuard {
     }
 
     IERC20 public immutable cakeToken;
-    IPancakeProfile public immutable pancakeProfile;
-    PancakeSquad public immutable pancakeSquad;
+    ITankProfile public immutable tankProfile;
+    TankSquad public immutable tankSquad;
 
     uint256 public immutable maxReserveSupply; // max supply that can be minted by contract owner
     uint256 public immutable maxSupply; // max supply
@@ -80,34 +80,34 @@ contract NFTSale is VRFConsumerBase, Ownable, ReentrancyGuard {
 
     /**
      * @notice Constructor
-     * @param _pancakeSquad: PancakeSquad address
+     * @param _tankSquad: TankSquad address
      * @param _maxReserveSupply: NFT max reserve for the premint by the owner
      * @param _pricePerTicket: price per ticket
      * @param _cakeToken: CAKE Token address
-     * @param _pancakeProfile: Pancake Profile address
+     * @param _tankProfile: Tank Profile address
      * @param _vrfCoordinator: address of the VRF coordinator
      * @param _linkToken: address of the LINK token
      * @dev https://docs.chain.link/docs/vrf-contracts/
-     * @dev PancakeSquad must be deployed before.
+     * @dev TankSquad must be deployed before.
      */
     constructor(
-        address _pancakeSquad,
+        address _tankSquad,
         uint256 _maxReserveSupply,
         uint256 _pricePerTicket,
         address _cakeToken,
-        address _pancakeProfile,
+        address _tankProfile,
         address _operator,
         address _vrfCoordinator,
         address _linkToken
     ) VRFConsumerBase(_vrfCoordinator, _linkToken) {
         require(
-            _maxReserveSupply < PancakeSquad(_pancakeSquad).maxSupply(),
+            _maxReserveSupply < TankSquad(_tankSquad).maxSupply(),
             "Operations: maxReserveSupply must be inferior to maxSupply"
         );
 
-        pancakeSquad = PancakeSquad(_pancakeSquad);
+        tankSquad = TankSquad(_tankSquad);
         maxReserveSupply = _maxReserveSupply;
-        maxSupply = PancakeSquad(_pancakeSquad).maxSupply();
+        maxSupply = TankSquad(_tankSquad).maxSupply();
         pricePerTicket = _pricePerTicket;
 
         // Call to verify the address is correct
@@ -115,8 +115,8 @@ contract NFTSale is VRFConsumerBase, Ownable, ReentrancyGuard {
         cakeToken = IERC20(_cakeToken);
 
         // Call to verify the address is correct
-        IPancakeProfile(_pancakeProfile).getTeamProfile(1);
-        pancakeProfile = IPancakeProfile(_pancakeProfile);
+        ITankProfile(_tankProfile).getTeamProfile(1);
+        tankProfile = ITankProfile(_tankProfile);
         operator = _operator;
     }
 
@@ -126,7 +126,7 @@ contract NFTSale is VRFConsumerBase, Ownable, ReentrancyGuard {
      */
     function buyTickets(uint256 _numberTickets) external nonReentrant {
         require(currentStatus == Status.Sale, "Status: Must be in sale");
-        require(pancakeProfile.getUserStatus(msg.sender), "Tickets: User is not eligible");
+        require(tankProfile.getUserStatus(msg.sender), "Tickets: User is not eligible");
         require(block.timestamp >= startTimestamp, "Tickets: Too early to buy");
         require(_numberTickets != 0, "Tickets: Cannot buy zero");
         require(_numberTickets <= maxPerTransaction, "Tickets: Max supply per batch reached");
@@ -189,7 +189,7 @@ contract NFTSale is VRFConsumerBase, Ownable, ReentrancyGuard {
     }
 
     /**
-     * @notice Mint one or multiple PancakeSquad NFT (based on the user tickets)
+     * @notice Mint one or multiple TankSquad NFT (based on the user tickets)
      * @param _ticketIds: _ticketIds
      */
     function mint(uint256[] calldata _ticketIds) external nonReentrant {
@@ -200,7 +200,7 @@ contract NFTSale is VRFConsumerBase, Ownable, ReentrancyGuard {
             require(_ticketIdsOfUser[msg.sender].contains(_ticketIds[i]), "Mint: TicketId not belonging to user");
             _ticketIdsOfUser[msg.sender].remove(_ticketIds[i]);
             uint256 tokenIdToMint = calculateTokenId(_ticketIds[i]);
-            pancakeSquad.mint(address(msg.sender), tokenIdToMint);
+            tankSquad.mint(address(msg.sender), tokenIdToMint);
         }
 
         emit Mint(msg.sender, _ticketIds.length);
@@ -224,7 +224,7 @@ contract NFTSale is VRFConsumerBase, Ownable, ReentrancyGuard {
     }
 
     /**
-     * @notice Mint the reserve supply of PancakeSquad NFT
+     * @notice Mint the reserve supply of TankSquad NFT
      * @dev Callable by operator
      * @param _numberTickets: number of tickets to obtain
      */
@@ -248,11 +248,11 @@ contract NFTSale is VRFConsumerBase, Ownable, ReentrancyGuard {
 
     /**
      * @notice Set baseURI
-     * @param _uri: base uri for the PancakeSquad collection
+     * @param _uri: base uri for the TankSquad collection
      * @dev Callable by operator
      */
     function setBaseURI(string memory _uri) external onlyOperator {
-        pancakeSquad.setBaseURI(_uri);
+        tankSquad.setBaseURI(_uri);
     }
 
     /**
@@ -379,11 +379,11 @@ contract NFTSale is VRFConsumerBase, Ownable, ReentrancyGuard {
      * @param _newOwner: new owner address
      * @dev Callable by owner
      */
-    function changeOwnershipPancakeSquad(address _newOwner) external onlyOwner {
+    function changeOwnershipTankSquad(address _newOwner) external onlyOwner {
         require(currentStatus == Status.Claim, "Status: Must be in claim");
-        require(pancakeSquad.totalSupply() == maxSupply, "Operations: All tokens must be minted");
+        require(tankSquad.totalSupply() == maxSupply, "Operations: All tokens must be minted");
 
-        pancakeSquad.transferOwnership(_newOwner);
+        tankSquad.transferOwnership(_newOwner);
     }
 
     /**
@@ -407,7 +407,7 @@ contract NFTSale is VRFConsumerBase, Ownable, ReentrancyGuard {
      */
     function lock() external onlyOwner {
         require(currentStatus == Status.Claim, "Status: Must be in claim");
-        pancakeSquad.lock();
+        tankSquad.lock();
     }
 
     /**

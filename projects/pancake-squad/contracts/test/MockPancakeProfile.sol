@@ -9,11 +9,11 @@ import {ERC721Holder} from "@openzeppelin/contracts/token/ERC721/utils/ERC721Hol
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
-/** @title PancakeProfile.
+/** @title TankProfile.
  * @notice It is a contract for users to bind their address
  * to a customizable profile by depositing a NFT.
  */
-contract MockPancakeProfile is AccessControl, ERC721Holder {
+contract MockTankProfile is AccessControl, ERC721Holder {
     using Counters for Counters.Counter;
     using SafeERC20 for IERC20;
 

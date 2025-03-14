@@ -3,10 +3,10 @@ pragma solidity ^0.8.10;
 
 import "@openzeppelin-4.5.0/contracts/token/ERC20/ERC20.sol";
 
-contract PancakeStableSwapLP is ERC20 {
+contract TankStableSwapLP is ERC20 {
     address public minter;
 
-    constructor() ERC20("Pancake StableSwap LPs", "Stable-LP") {
+    constructor() ERC20("Tank StableSwap LPs", "Stable-LP") {
         minter = msg.sender;
     }
 

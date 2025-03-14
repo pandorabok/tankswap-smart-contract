@@ -19,7 +19,7 @@ const main = async () => {
     }
   }
 
-  if (!config.PancakeRouter[networkName] || config.PancakeRouter[networkName] === ethers.constants.AddressZero) {
+  if (!config.TankRouter[networkName] || config.TankRouter[networkName] === ethers.constants.AddressZero) {
     throw new Error("Missing router address, refer to README 'Deployment' section");
   }
 
@@ -29,20 +29,20 @@ const main = async () => {
 
   console.log("Deploying to network:", networkName);
 
-  // Deploy PancakeZapV1
-  console.log("Deploying PancakeZap V1..");
+  // Deploy TankZapV1
+  console.log("Deploying TankZap V1..");
 
-  const PancakeZapV1 = await ethers.getContractFactory("PancakeZapV1");
+  const TankZapV1 = await ethers.getContractFactory("TankZapV1");
 
-  const pancakeZap = await PancakeZapV1.deploy(
+  const tankZap = await TankZapV1.deploy(
     config.WBNB[networkName],
-    config.PancakeRouter[networkName],
+    config.TankRouter[networkName],
     config.MaxZapReverseRatio[networkName]
   );
 
-  await pancakeZap.deployed();
+  await tankZap.deployed();
 
-  console.log("PancakeZap V1 deployed to:", pancakeZap.address);
+  console.log("TankZap V1 deployed to:", tankZap.address);
 };
 
 main()

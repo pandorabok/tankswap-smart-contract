@@ -5,13 +5,13 @@ import { expect } from "chai";
 import { beforeEach } from "mocha";
 import { BigNumber } from "ethers";
 
-import PancakeV3PoolDeployerArtifact from "./artifactsFile/PancakeV3PoolDeployer.json";
-import PancakeV3PoolArtifact from "./artifactsFile/PancakeV3Pool.json";
-import PancakeV3FactoryArtifact from "./artifactsFile/PancakeV3Factory.json";
-import PancakeV3SwapRouterArtifact from "./artifactsFile/SwapRouter.json";
+import TankV3PoolDeployerArtifact from "./artifactsFile/TankV3PoolDeployer.json";
+import TankV3PoolArtifact from "./artifactsFile/TankV3Pool.json";
+import TankV3FactoryArtifact from "./artifactsFile/TankV3Factory.json";
+import TankV3SwapRouterArtifact from "./artifactsFile/SwapRouter.json";
 import NonfungiblePositionManagerArtifact from "./artifactsFile/NonfungiblePositionManager.json";
-import PancakeV3LmPoolDeployerArtifact from "./artifactsFile/PancakeV3LmPoolDeployer.json";
-import PancakeV3LmPoolArtifact from "./artifactsFile/PancakeV3LmPool.json";
+import TankV3LmPoolDeployerArtifact from "./artifactsFile/TankV3LmPoolDeployer.json";
+import TankV3LmPoolArtifact from "./artifactsFile/TankV3LmPool.json";
 import FarmBoosterArtifact from "./artifactsFile/FarmBooster.json";
 
 import ERC20MockArtifact from "./artifactsFile/ERC20Mock.json";
@@ -62,32 +62,32 @@ describe("Farm Booster", () => {
 
   beforeEach(async () => {
     // Deploy factory
-    const PancakeV3PoolDeployer = await ethers.getContractFactoryFromArtifact(PancakeV3PoolDeployerArtifact);
-    const pancakeV3PoolDeployer = await PancakeV3PoolDeployer.deploy();
+    const TankV3PoolDeployer = await ethers.getContractFactoryFromArtifact(TankV3PoolDeployerArtifact);
+    const tankV3PoolDeployer = await TankV3PoolDeployer.deploy();
 
-    const PancakeV3Factory = await ethers.getContractFactoryFromArtifact(PancakeV3FactoryArtifact);
-    const pancakeV3Factory = await PancakeV3Factory.deploy(pancakeV3PoolDeployer.address);
+    const TankV3Factory = await ethers.getContractFactoryFromArtifact(TankV3FactoryArtifact);
+    const tankV3Factory = await TankV3Factory.deploy(tankV3PoolDeployer.address);
 
-    await pancakeV3PoolDeployer.setFactoryAddress(pancakeV3Factory.address);
+    await tankV3PoolDeployer.setFactoryAddress(tankV3Factory.address);
 
-    const PancakeV3SwapRouter = await ethers.getContractFactoryFromArtifact(PancakeV3SwapRouterArtifact);
-    const pancakeV3SwapRouter = await PancakeV3SwapRouter.deploy(
-      pancakeV3PoolDeployer.address,
-      pancakeV3Factory.address,
+    const TankV3SwapRouter = await ethers.getContractFactoryFromArtifact(TankV3SwapRouterArtifact);
+    const tankV3SwapRouter = await TankV3SwapRouter.deploy(
+      tankV3PoolDeployer.address,
+      tankV3Factory.address,
       ethers.constants.AddressZero
     );
 
-    await PancakeV3SwapRouter.deploy(
-      pancakeV3PoolDeployer.address,
-      pancakeV3Factory.address,
+    await TankV3SwapRouter.deploy(
+      tankV3PoolDeployer.address,
+      tankV3Factory.address,
       ethers.constants.AddressZero
     );
 
     // Deploy NFT position manager
     const NonfungiblePositionManager = await ethers.getContractFactoryFromArtifact(NonfungiblePositionManagerArtifact);
     NonfungiblePositionManagerSC = await NonfungiblePositionManager.deploy(
-      pancakeV3PoolDeployer.address,
-      pancakeV3Factory.address,
+      tankV3PoolDeployer.address,
+      tankV3Factory.address,
       ethers.constants.AddressZero,
       // nonfungibleTokenPositionDescriptor.address
       ethers.constants.AddressZero
@@ -179,11 +179,11 @@ describe("Farm Booster", () => {
     await dummyTokenV3.approve(masterChefV2.address, ethers.constants.MaxUint256);
     await masterChefV2.deposit(1, await dummyTokenV3.balanceOf(admin.address));
 
-    const PancakeV3LmPoolDeployer = await ethers.getContractFactoryFromArtifact(PancakeV3LmPoolDeployerArtifact);
-    const pancakeV3LmPoolDeployer = await PancakeV3LmPoolDeployer.deploy(masterChefV3.address);
-    await pancakeV3Factory.setLmPoolDeployer(pancakeV3LmPoolDeployer.address);
+    const TankV3LmPoolDeployer = await ethers.getContractFactoryFromArtifact(TankV3LmPoolDeployerArtifact);
+    const tankV3LmPoolDeployer = await TankV3LmPoolDeployer.deploy(masterChefV3.address);
+    await tankV3Factory.setLmPoolDeployer(tankV3LmPoolDeployer.address);
 
-    await masterChefV3.setLMPoolDeployer(pancakeV3LmPoolDeployer.address);
+    await masterChefV3.setLMPoolDeployer(tankV3LmPoolDeployer.address);
 
     // deploy ProxyForCakePoolFactory
     const ProxyForCakePoolFactory = await ethers.getContractFactoryFromArtifact(ProxyForCakePoolFactoryArtifact);
@@ -233,10 +233,10 @@ describe("Farm Booster", () => {
     await tokenB.mint(user2.address, ethers.utils.parseUnits("100000000"));
     await tokenB.mint(user3.address, ethers.utils.parseUnits("100000000"));
 
-    await tokenA.connect(admin).approve(pancakeV3SwapRouter.address, ethers.constants.MaxUint256);
-    await tokenB.connect(admin).approve(pancakeV3SwapRouter.address, ethers.constants.MaxUint256);
-    await tokenA.connect(user2).approve(pancakeV3SwapRouter.address, ethers.constants.MaxUint256);
-    await tokenB.connect(user2).approve(pancakeV3SwapRouter.address, ethers.constants.MaxUint256);
+    await tokenA.connect(admin).approve(tankV3SwapRouter.address, ethers.constants.MaxUint256);
+    await tokenB.connect(admin).approve(tankV3SwapRouter.address, ethers.constants.MaxUint256);
+    await tokenA.connect(user2).approve(tankV3SwapRouter.address, ethers.constants.MaxUint256);
+    await tokenB.connect(user2).approve(tankV3SwapRouter.address, ethers.constants.MaxUint256);
 
     await tokenA.connect(user1).approve(NonfungiblePositionManagerSC.address, ethers.constants.MaxUint256);
     await tokenB.connect(user1).approve(NonfungiblePositionManagerSC.address, ethers.constants.MaxUint256);

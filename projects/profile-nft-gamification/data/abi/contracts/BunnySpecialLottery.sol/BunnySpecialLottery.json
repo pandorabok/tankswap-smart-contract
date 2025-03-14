@@ -3,7 +3,7 @@
     "inputs": [
       {
         "internalType": "address",
-        "name": "_pancakeSwapLotteryAddress",
+        "name": "_tankSwapLotteryAddress",
         "type": "address"
       },
       {
@@ -13,7 +13,7 @@
       },
       {
         "internalType": "address",
-        "name": "_pancakeProfileAddress",
+        "name": "_tankProfileAddress",
         "type": "address"
       },
       {
@@ -522,10 +522,10 @@
   },
   {
     "inputs": [],
-    "name": "pancakeProfile",
+    "name": "tankProfile",
     "outputs": [
       {
-        "internalType": "contract PancakeProfile",
+        "internalType": "contract TankProfile",
         "name": "",
         "type": "address"
       }
@@ -535,10 +535,10 @@
   },
   {
     "inputs": [],
-    "name": "pancakeSwapLottery",
+    "name": "tankSwapLottery",
     "outputs": [
       {
-        "internalType": "contract IPancakeSwapLottery",
+        "internalType": "contract ITankSwapLottery",
         "name": "",
         "type": "address"
       }

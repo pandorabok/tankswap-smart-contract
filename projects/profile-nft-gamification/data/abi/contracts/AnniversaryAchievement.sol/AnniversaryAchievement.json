@@ -3,7 +3,7 @@
     "inputs": [
       {
         "internalType": "address",
-        "name": "_pancakeProfile",
+        "name": "_tankProfile",
         "type": "address"
       },
       {
@@ -237,10 +237,10 @@
   },
   {
     "inputs": [],
-    "name": "pancakeProfile",
+    "name": "tankProfile",
     "outputs": [
       {
-        "internalType": "contract PancakeProfile",
+        "internalType": "contract TankProfile",
         "name": "",
         "type": "address"
       }

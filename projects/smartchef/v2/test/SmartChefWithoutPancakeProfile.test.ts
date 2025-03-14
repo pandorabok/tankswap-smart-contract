@@ -10,7 +10,7 @@ const SmartChefFactory = artifacts.require("./SmartChefFactory");
 const SmartChefInitializable = artifacts.require("./SmartChefInitializable");
 const MockERC20 = artifacts.require("./test/MockERC20");
 const MockERC721 = artifacts.require("./test/MockERC721");
-const PancakeProfile = artifacts.require("./test/MockPancakeProfile");
+const TankProfile = artifacts.require("./test/MockTankProfile");
 
 contract("Smart Chef Pool Limit Per User", ([alice, bob, carol, david, erin, ...accounts]) => {
   let blockNumber;
@@ -22,7 +22,7 @@ contract("Smart Chef Pool Limit Per User", ([alice, bob, carol, david, erin, ...
   let rewardPerBlock = parseEther("10");
 
   // Contracts
-  let fakeCake, mockCAKE, mockPT, smartChef, smartChefFactory, mockPancakeBunnies, pancakeProfile;
+  let fakeCake, mockCAKE, mockPT, smartChef, smartChefFactory, mockTankBunnies, tankProfile;
 
   // Generic result variable
   let result: any;
@@ -45,14 +45,14 @@ contract("Smart Chef Pool Limit Per User", ([alice, bob, carol, david, erin, ...
 
     smartChefFactory = await SmartChefFactory.new({ from: alice });
 
-    // Pancake Bunnies / Profile setup
-    mockPancakeBunnies = await MockERC721.new("Pancake Bunnies", "PB", { from: alice });
-    pancakeProfile = await PancakeProfile.new(mockCAKE.address, parseEther("2"), parseEther("1"), parseEther("2"), {
+    // Tank Bunnies / Profile setup
+    mockTankBunnies = await MockERC721.new("Tank Bunnies", "PB", { from: alice });
+    tankProfile = await TankProfile.new(mockCAKE.address, parseEther("2"), parseEther("1"), parseEther("2"), {
       from: alice,
     });
 
-    await pancakeProfile.addTeam("1st Team", "Be a Chef!", { from: alice });
-    await pancakeProfile.addNftAddress(mockPancakeBunnies.address, { from: alice });
+    await tankProfile.addTeam("1st Team", "Be a Chef!", { from: alice });
+    await tankProfile.addNftAddress(mockTankBunnies.address, { from: alice });
   });
 
   describe("SMART CHEF #3 - WITHOUT PANCAKE PROFILE", async () => {
@@ -65,7 +65,7 @@ contract("Smart Chef Pool Limit Per User", ([alice, bob, carol, david, erin, ...
         endBlock,
         poolLimitPerUser,
         numberBlocksForUserLimit,
-        pancakeProfile.address,
+        tankProfile.address,
         false,
         0,
         alice
@@ -85,10 +85,10 @@ contract("Smart Chef Pool Limit Per User", ([alice, bob, carol, david, erin, ...
       await mockCAKE.approve(smartChef.address, parseEther("1000"), {
         from: bob,
       });
-      await mockPancakeBunnies.mint({ from: bob });
-      await mockPancakeBunnies.setApprovalForAll(pancakeProfile.address, true, { from: bob });
-      await mockCAKE.approve(pancakeProfile.address, constants.MAX_UINT256, { from: bob });
-      await pancakeProfile.createProfile("1", mockPancakeBunnies.address, "0", { from: bob });
+      await mockTankBunnies.mint({ from: bob });
+      await mockTankBunnies.setApprovalForAll(tankProfile.address, true, { from: bob });
+      await mockCAKE.approve(tankProfile.address, constants.MAX_UINT256, { from: bob });
+      await tankProfile.createProfile("1", mockTankBunnies.address, "0", { from: bob });
       result = await smartChef.deposit(parseEther("100"), { from: bob });
       expectEvent(result, "Deposit", { user: bob, amount: String(parseEther("100")) });
       assert.equal(String(await smartChef.pendingReward(bob)), "0");

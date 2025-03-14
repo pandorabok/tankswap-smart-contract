@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.6.0;
 
-/** @title IPancakeProfile.
+/** @title ITankProfile.
  */
-interface IPancakeProfile {
+interface ITankProfile {
     function createProfile(
         uint256 _teamId,
         address _nftAddress,

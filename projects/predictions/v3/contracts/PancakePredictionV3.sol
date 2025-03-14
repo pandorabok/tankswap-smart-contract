@@ -10,9 +10,9 @@ import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol
 import {AggregatorV3Interface} from "@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol";
 
 /**
- * @title PancakePredictionV3
+ * @title TankPredictionV3
  */
-contract PancakePredictionV3 is Ownable, Pausable, ReentrancyGuard {
+contract TankPredictionV3 is Ownable, Pausable, ReentrancyGuard {
     using SafeERC20 for IERC20;
 
     IERC20 public immutable token; // Prediction token

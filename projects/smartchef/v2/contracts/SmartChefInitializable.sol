@@ -8,7 +8,7 @@ import {ReentrancyGuard} from "@openzeppelin/contracts/security/ReentrancyGuard.
 import {IERC20Metadata} from "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
-import {IPancakeProfile} from "./interfaces/IPancakeProfile.sol";
+import {ITankProfile} from "./interfaces/ITankProfile.sol";
 
 contract SmartChefInitializable is Ownable, ReentrancyGuard {
     using SafeERC20 for IERC20Metadata;
@@ -40,14 +40,14 @@ contract SmartChefInitializable is Ownable, ReentrancyGuard {
     // Block numbers available for user limit (after start block)
     uint256 public numberBlocksForUserLimit;
 
-    // Pancake profile
-    IPancakeProfile public immutable pancakeProfile;
+    // Tank profile
+    ITankProfile public immutable tankProfile;
 
-    // Pancake Profile is requested
-    bool public pancakeProfileIsRequested;
+    // Tank Profile is requested
+    bool public tankProfileIsRequested;
 
-    // Pancake Profile points threshold
-    uint256 public pancakeProfileThresholdPoints;
+    // Tank Profile points threshold
+    uint256 public tankProfileThresholdPoints;
 
     // CAKE tokens created per block.
     uint256 public rewardPerBlock;
@@ -81,26 +81,26 @@ contract SmartChefInitializable is Ownable, ReentrancyGuard {
 
     /**
      * @notice Constructor
-     * @param _pancakeProfile: Pancake Profile address
-     * @param _pancakeProfileIsRequested: Pancake Profile is requested
-     * @param _pancakeProfileThresholdPoints: Pancake Profile need threshold points
+     * @param _tankProfile: Tank Profile address
+     * @param _tankProfileIsRequested: Tank Profile is requested
+     * @param _tankProfileThresholdPoints: Tank Profile need threshold points
      */
     constructor(
-        address _pancakeProfile,
-        bool _pancakeProfileIsRequested,
-        uint256 _pancakeProfileThresholdPoints
+        address _tankProfile,
+        bool _tankProfileIsRequested,
+        uint256 _tankProfileThresholdPoints
     ) {
         SMART_CHEF_FACTORY = msg.sender;
 
         // Call to verify the address is correct
-        IPancakeProfile(_pancakeProfile).getTeamProfile(1);
-        pancakeProfile = IPancakeProfile(_pancakeProfile);
+        ITankProfile(_tankProfile).getTeamProfile(1);
+        tankProfile = ITankProfile(_tankProfile);
 
-        // if pancakeProfile is requested
-        pancakeProfileIsRequested = _pancakeProfileIsRequested;
+        // if tankProfile is requested
+        tankProfileIsRequested = _tankProfileIsRequested;
 
-        // pancakeProfile threshold points when profile & points are requested
-        pancakeProfileThresholdPoints = _pancakeProfileThresholdPoints;
+        // tankProfile threshold points when profile & points are requested
+        tankProfileThresholdPoints = _tankProfileThresholdPoints;
     }
 
     /*
@@ -163,19 +163,19 @@ contract SmartChefInitializable is Ownable, ReentrancyGuard {
 
         // Checks whether the user has an active profile
         require(
-            (!pancakeProfileIsRequested && pancakeProfileThresholdPoints == 0) ||
-                pancakeProfile.getUserStatus(msg.sender),
+            (!tankProfileIsRequested && tankProfileThresholdPoints == 0) ||
+                tankProfile.getUserStatus(msg.sender),
             "Deposit: Must have an active profile"
         );
 
         uint256 numberUserPoints = 0;
 
-        if (pancakeProfileThresholdPoints > 0) {
-            (, numberUserPoints, , , , ) = pancakeProfile.getUserProfile(msg.sender);
+        if (tankProfileThresholdPoints > 0) {
+            (, numberUserPoints, , , , ) = tankProfile.getUserProfile(msg.sender);
         }
 
         require(
-            pancakeProfileThresholdPoints == 0 || numberUserPoints >= pancakeProfileThresholdPoints,
+            tankProfileThresholdPoints == 0 || numberUserPoints >= tankProfileThresholdPoints,
             "Deposit: User is not get enough user points"
         );
 
@@ -338,8 +338,8 @@ contract SmartChefInitializable is Ownable, ReentrancyGuard {
         onlyOwner
     {
         require(_thresholdPoints >= 0, "Threshold points need to exceed 0");
-        pancakeProfileIsRequested = _isRequested;
-        pancakeProfileThresholdPoints = _thresholdPoints;
+        tankProfileIsRequested = _isRequested;
+        tankProfileThresholdPoints = _thresholdPoints;
         emit UpdateProfileAndThresholdPointsRequirement(_isRequested, _thresholdPoints);
     }
 

@@ -6,9 +6,9 @@ import "@openzeppelin-4.5.0/contracts/token/ERC20/IERC20.sol";
 import "./libraries/IterateMapping.sol";
 import "./interfaces/IVECake.sol";
 import "./interfaces/IMasterChefV3.sol";
-import "./interfaces/IPancakeV3Pool.sol";
+import "./interfaces/ITankV3Pool.sol";
 import "./interfaces/INonfungiblePositionManager.sol";
-import "./interfaces/IPancakeV3Factory.sol";
+import "./interfaces/ITankV3Factory.sol";
 
 contract FarmBooster is Ownable {
     using IterableMapping for ItMap;
@@ -23,8 +23,8 @@ contract FarmBooster is Ownable {
     /// @notice NonfungiblePositionManager contract.
     INonfungiblePositionManager public immutable NonfungiblePositionManager;
 
-    /// @notice PancakeV3Factory contract.
-    IPancakeV3Factory public immutable PancakeV3Factory;
+    /// @notice TankV3Factory contract.
+    ITankV3Factory public immutable TankV3Factory;
 
     /// @notice Record user token position liquidity
     /// @dev Only record the positions which have updated after fram booster set in MasterChef V3.
@@ -97,7 +97,7 @@ contract FarmBooster is Ownable {
 
         NonfungiblePositionManager = INonfungiblePositionManager(MASTER_CHEF_V3.nonfungiblePositionManager());
 
-        PancakeV3Factory = IPancakeV3Factory(NonfungiblePositionManager.factory());
+        TankV3Factory = ITankV3Factory(NonfungiblePositionManager.factory());
     }
 
     /// @notice Checks if the msg.sender is the MasterChef V3.
@@ -388,7 +388,7 @@ contract FarmBooster is Ownable {
 
             liquidity = uint256(positionLiquidity);
             user = NonfungiblePositionManager.ownerOf(_tokenId);
-            address v3PoolAddress = PancakeV3Factory.getPool(token0, token1, fee);
+            address v3PoolAddress = TankV3Factory.getPool(token0, token1, fee);
             pid = MASTER_CHEF_V3.v3PoolAddressPid(v3PoolAddress);
 
             if (pid > 0) {
@@ -419,7 +419,7 @@ contract FarmBooster is Ownable {
         if (!_isStaked) {
             totalLiquidity += _positionLiquidity;
         }
-        uint256 v3PoolLiquidity = IPancakeV3Pool(v3Pool).liquidity();
+        uint256 v3PoolLiquidity = ITankV3Pool(v3Pool).liquidity();
         if (totalLiquidity > v3PoolLiquidity) {
             totalLiquidity = v3PoolLiquidity;
         }

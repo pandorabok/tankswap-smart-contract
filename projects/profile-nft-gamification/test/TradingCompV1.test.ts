@@ -8,8 +8,8 @@ const BunnyFactoryV2 = artifacts.require("./old/BunnyFactoryV2.sol");
 const BunnyFactoryV3 = artifacts.require("./BunnyFactoryV3.sol");
 const BunnyMintingStation = artifacts.require("./BunnyMintingStation.sol");
 const MockBEP20 = artifacts.require("./utils/MockBEP20.sol");
-const PancakeBunnies = artifacts.require("./PancakeBunnies.sol");
-const PancakeProfile = artifacts.require("./PancakeProfile.sol");
+const TankBunnies = artifacts.require("./TankBunnies.sol");
+const TankProfile = artifacts.require("./TankProfile.sol");
 const TradingCompV1 = artifacts.require("./TradingCompV1.sol");
 
 contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry]) => {
@@ -18,7 +18,7 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
   const _numberCakeToRegister = parseEther("5"); // 5 CAKE
   const _numberCakeToUpdate = parseEther("2"); // 2 CAKE
 
-  let bunnyFactoryV2, bunnyFactoryV3, bunnyMintingStation, mockCake, pancakeBunnies, pancakeProfile, tradingComp;
+  let bunnyFactoryV2, bunnyFactoryV3, bunnyMintingStation, mockCake, tankBunnies, tankProfile, tradingComp;
 
   let DEFAULT_ADMIN_ROLE, MINTER_ROLE, NFT_ROLE, POINT_ROLE;
   let result;
@@ -35,11 +35,11 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
       from: alice,
     });
 
-    pancakeBunnies = await PancakeBunnies.new("ipfs://", { from: alice });
+    tankBunnies = await TankBunnies.new("ipfs://", { from: alice });
 
     // Deploy V2
     bunnyFactoryV2 = await BunnyFactoryV2.new(
-      pancakeBunnies.address,
+      tankBunnies.address,
       mockCake.address,
       _tokenPrice,
       _ipfsHash,
@@ -49,7 +49,7 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
     );
 
     // Transfer ownership to BunnyMintingStation
-    pancakeBunnies.transferOwnership(bunnyFactoryV2.address, {
+    tankBunnies.transferOwnership(bunnyFactoryV2.address, {
       from: alice,
     });
 
@@ -71,7 +71,7 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
 
     await bunnyFactoryV2.mintNFT("6", { from: alice });
 
-    bunnyMintingStation = await BunnyMintingStation.new(pancakeBunnies.address);
+    bunnyMintingStation = await BunnyMintingStation.new(tankBunnies.address);
 
     bunnyFactoryV3 = await BunnyFactoryV3.new(
       bunnyFactoryV2.address,
@@ -87,8 +87,8 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
       from: alice,
     });
 
-    // Deploy Pancake Profile
-    pancakeProfile = await PancakeProfile.new(
+    // Deploy Tank Profile
+    tankProfile = await TankProfile.new(
       mockCake.address,
       _numberCakeToReactivate,
       _numberCakeToRegister,
@@ -96,9 +96,9 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
       { from: alice }
     );
 
-    DEFAULT_ADMIN_ROLE = await pancakeProfile.DEFAULT_ADMIN_ROLE();
-    NFT_ROLE = await pancakeProfile.NFT_ROLE();
-    POINT_ROLE = await pancakeProfile.POINT_ROLE();
+    DEFAULT_ADMIN_ROLE = await tankProfile.DEFAULT_ADMIN_ROLE();
+    NFT_ROLE = await tankProfile.NFT_ROLE();
+    POINT_ROLE = await tankProfile.POINT_ROLE();
 
     MINTER_ROLE = await bunnyMintingStation.MINTER_ROLE();
 
@@ -107,19 +107,19 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
     });
 
     // Deploy TradingCompV1
-    tradingComp = await TradingCompV1.new(pancakeProfile.address, bunnyMintingStation.address, mockCake.address, {
+    tradingComp = await TradingCompV1.new(tankProfile.address, bunnyMintingStation.address, mockCake.address, {
       from: alice,
     });
   });
 
   // Check ticker, symbols, supply, and owners are correct
   describe("Initial contract parameters for all contracts", async () => {
-    it("PancakeBunnies is correct", async () => {
-      assert.equal(await pancakeBunnies.name(), "Pancake Bunnies");
-      assert.equal(await pancakeBunnies.symbol(), "PB");
-      assert.equal(await pancakeBunnies.balanceOf(alice), "1");
-      assert.equal(await pancakeBunnies.totalSupply(), "1");
-      assert.equal(await pancakeBunnies.owner(), bunnyMintingStation.address);
+    it("TankBunnies is correct", async () => {
+      assert.equal(await tankBunnies.name(), "Tank Bunnies");
+      assert.equal(await tankBunnies.symbol(), "PB");
+      assert.equal(await tankBunnies.balanceOf(alice), "1");
+      assert.equal(await tankBunnies.totalSupply(), "1");
+      assert.equal(await tankBunnies.owner(), bunnyMintingStation.address);
     });
 
     it("MockCAKE is correct", async () => {
@@ -127,39 +127,39 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
       assert.equal(await mockCake.symbol(), "CAKE");
     });
 
-    it("PancakeProfile is correct", async () => {
-      assert.equal(await pancakeProfile.cakeToken(), mockCake.address);
+    it("TankProfile is correct", async () => {
+      assert.equal(await tankProfile.cakeToken(), mockCake.address);
 
       for (let role of [NFT_ROLE, POINT_ROLE]) {
-        assert.equal(await pancakeProfile.getRoleMemberCount(role), "0");
+        assert.equal(await tankProfile.getRoleMemberCount(role), "0");
       }
 
-      assert.equal(await pancakeProfile.getRoleMemberCount(DEFAULT_ADMIN_ROLE), "1");
+      assert.equal(await tankProfile.getRoleMemberCount(DEFAULT_ADMIN_ROLE), "1");
     });
   });
 
   describe("Initial set up", async () => {
     it("Alice adds NFT in the system", async () => {
-      result = await pancakeProfile.addNftAddress(pancakeBunnies.address, {
+      result = await tankProfile.addNftAddress(tankBunnies.address, {
         from: alice,
       });
 
       expectEvent(result, "RoleGranted", {
         role: NFT_ROLE,
-        account: pancakeBunnies.address,
+        account: tankBunnies.address,
         sender: alice,
       });
 
-      assert.equal(await pancakeProfile.getRoleMemberCount(NFT_ROLE), "1");
+      assert.equal(await tankProfile.getRoleMemberCount(NFT_ROLE), "1");
 
-      await pancakeProfile.addTeam("The Testers", "ipfs://hash/team1.json", {
+      await tankProfile.addTeam("The Testers", "ipfs://hash/team1.json", {
         from: alice,
       });
 
-      await pancakeProfile.addTeam("The Second", "ipfs://hash/team2.json", {
+      await tankProfile.addTeam("The Second", "ipfs://hash/team2.json", {
         from: alice,
       });
-      await pancakeProfile.addTeam("The Third", "ipfs://hash/team3.json", {
+      await tankProfile.addTeam("The Third", "ipfs://hash/team3.json", {
         from: alice,
       });
     });
@@ -196,44 +196,44 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
         await bunnyFactoryV3.mintNFT("5", { from: thisUser });
 
         // User approves the contract to receive his NFT
-        await pancakeBunnies.approve(pancakeProfile.address, i, {
+        await tankBunnies.approve(tankProfile.address, i, {
           from: thisUser,
         });
 
-        // User approves CAKE to be spent by PancakeProfile
-        await mockCake.approve(pancakeProfile.address, parseEther("5"), {
+        // User approves CAKE to be spent by TankProfile
+        await mockCake.approve(tankProfile.address, parseEther("5"), {
           from: thisUser,
         });
         i++;
       }
 
       // Bob joins team1
-      await pancakeProfile.createProfile("1", pancakeBunnies.address, 1, {
+      await tankProfile.createProfile("1", tankBunnies.address, 1, {
         from: bob,
       });
 
       // Carol joins team1
-      await pancakeProfile.createProfile("1", pancakeBunnies.address, 2, {
+      await tankProfile.createProfile("1", tankBunnies.address, 2, {
         from: carol,
       });
 
       // David joins team2
-      await pancakeProfile.createProfile("2", pancakeBunnies.address, 3, {
+      await tankProfile.createProfile("2", tankBunnies.address, 3, {
         from: david,
       });
 
       // Erin joins team3
-      await pancakeProfile.createProfile("3", pancakeBunnies.address, 4, {
+      await tankProfile.createProfile("3", tankBunnies.address, 4, {
         from: erin,
       });
 
       // George joins team3
-      await pancakeProfile.createProfile("3", pancakeBunnies.address, 6, {
+      await tankProfile.createProfile("3", tankBunnies.address, 6, {
         from: george,
       });
 
       // Harry joins team3
-      await pancakeProfile.createProfile("3", pancakeBunnies.address, 7, {
+      await tankProfile.createProfile("3", tankBunnies.address, 7, {
         from: harry,
       });
     });
@@ -254,7 +254,7 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
           from: thisUser,
         });
 
-        const thisProfile = await pancakeProfile.getUserProfile(thisUser);
+        const thisProfile = await tankProfile.getUserProfile(thisUser);
 
         expectEvent(result, "UserRegister", {
           userAddress: thisUser,
@@ -279,14 +279,14 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
       );
 
       // Frank joins team3
-      await pancakeProfile.createProfile("3", pancakeBunnies.address, 5, {
+      await tankProfile.createProfile("3", tankBunnies.address, 5, {
         from: frank,
       });
     });
 
     it("Frank cannot register as he doesn't have profile", async () => {
       // Frank pauses his profile
-      await pancakeProfile.pauseProfile({ from: frank });
+      await tankProfile.pauseProfile({ from: frank });
 
       await expectRevert(
         tradingComp.register({
@@ -433,7 +433,7 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
     });
 
     it("Alice makes this application a pointAdmin", async () => {
-      result = await pancakeProfile.grantRole(POINT_ROLE, tradingComp.address, {
+      result = await tankProfile.grantRole(POINT_ROLE, tradingComp.address, {
         from: alice,
       });
 
@@ -464,19 +464,19 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
         value: "1000000000000000000000",
       });
 
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeProfile, "UserPointIncrease", {
+      expectEvent.inTransaction(result.receipt.transactionHash, tankProfile, "UserPointIncrease", {
         userAddress: bob,
         numberPoints: "1000",
         campaignId: "51215000",
       });
 
       // Verify events
-      expectEvent.notEmitted.inTransaction(result.receipt.transactionHash, pancakeBunnies, "Transfer");
+      expectEvent.notEmitted.inTransaction(result.receipt.transactionHash, tankBunnies, "Transfer");
 
       // Verify points and balances are ok
       result = await mockCake.balanceOf(bob);
       assert.deepEqual(result.toString(), String(parseEther("1000")));
-      result = await pancakeProfile.getUserProfile(bob);
+      result = await tankProfile.getUserProfile(bob);
       assert.equal(result[1].toString(), "1000");
 
       result = await tradingComp.claimInformation(bob);
@@ -506,19 +506,19 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
         value: "1000000000000000000000",
       });
 
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeProfile, "UserPointIncrease", {
+      expectEvent.inTransaction(result.receipt.transactionHash, tankProfile, "UserPointIncrease", {
         userAddress: carol,
         numberPoints: "1000",
         campaignId: "51215000",
       });
 
       // Verify events
-      expectEvent.notEmitted.inTransaction(result.receipt.transactionHash, pancakeBunnies, "Transfer");
+      expectEvent.notEmitted.inTransaction(result.receipt.transactionHash, tankBunnies, "Transfer");
 
       // Verify points and balances are ok
       result = await mockCake.balanceOf(carol);
       assert.deepEqual(result.toString(), String(parseEther("1000")));
-      result = await pancakeProfile.getUserProfile(carol);
+      result = await tankProfile.getUserProfile(carol);
       assert.equal(result[1].toString(), "1000");
 
       result = await tradingComp.claimInformation(carol);
@@ -548,14 +548,14 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
         value: "20000000000000000000",
       });
 
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeProfile, "UserPointIncrease", {
+      expectEvent.inTransaction(result.receipt.transactionHash, tankProfile, "UserPointIncrease", {
         userAddress: david,
         numberPoints: "200",
         campaignId: "51223000",
       });
 
       // Verify events
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeBunnies, "Transfer", {
+      expectEvent.inTransaction(result.receipt.transactionHash, tankBunnies, "Transfer", {
         from: constants.ZERO_ADDRESS,
         to: david,
         tokenId: "8",
@@ -564,7 +564,7 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
       // Verify points and balances are ok
       result = await mockCake.balanceOf(david);
       assert.deepEqual(result.toString(), String(parseEther("20")));
-      result = await pancakeProfile.getUserProfile(david);
+      result = await tankProfile.getUserProfile(david);
       assert.equal(result[1].toString(), "200");
 
       result = await tradingComp.claimInformation(david);
@@ -594,18 +594,18 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
         value: "500000000000000000",
       });
 
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeProfile, "UserPointIncrease", {
+      expectEvent.inTransaction(result.receipt.transactionHash, tankProfile, "UserPointIncrease", {
         userAddress: erin,
         numberPoints: "25",
         campaignId: "51222000",
       });
 
-      expectEvent.notEmitted.inTransaction(result.receipt.transactionHash, pancakeBunnies, "Transfer");
+      expectEvent.notEmitted.inTransaction(result.receipt.transactionHash, tankBunnies, "Transfer");
 
       // Verify points and balances are ok
       result = await mockCake.balanceOf(erin);
       assert.deepEqual(result.toString(), String(parseEther("0.5")));
-      result = await pancakeProfile.getUserProfile(erin);
+      result = await tankProfile.getUserProfile(erin);
       assert.equal(result[1].toString(), "25");
 
       result = await tradingComp.claimInformation(erin);
@@ -628,7 +628,7 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
 
       result = await tradingComp.claimReward({ from: george });
 
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeProfile, "UserPointIncrease", {
+      expectEvent.inTransaction(result.receipt.transactionHash, tankProfile, "UserPointIncrease", {
         userAddress: george,
         numberPoints: "5",
         campaignId: "51221000",
@@ -636,12 +636,12 @@ contract("TradingCompV1", ([alice, bob, carol, david, erin, frank, george, harry
 
       expectEvent.notEmitted.inTransaction(result.receipt.transactionHash, mockCake, "Transfer");
 
-      expectEvent.notEmitted.inTransaction(result.receipt.transactionHash, pancakeBunnies, "Transfer");
+      expectEvent.notEmitted.inTransaction(result.receipt.transactionHash, tankBunnies, "Transfer");
 
       // Verify points and balances are ok
       result = await mockCake.balanceOf(george);
       assert.deepEqual(result.toString(), String(parseEther("0")));
-      result = await pancakeProfile.getUserProfile(george);
+      result = await tankProfile.getUserProfile(george);
       assert.equal(result[1].toString(), "5");
 
       result = await tradingComp.claimInformation(george);

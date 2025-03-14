@@ -7,7 +7,7 @@ import { BN, expectEvent, expectRevert, time, ether } from "@openzeppelin/test-h
 const IFOInitializableV3 = artifacts.require("./IFOInitializableV3.sol");
 const IFODeployerV3 = artifacts.require("./IFODeployerV3.sol");
 
-const PancakeProfile = artifacts.require("profile-nft-gamification/contracts/PancakeProfile.sol");
+const TankProfile = artifacts.require("profile-nft-gamification/contracts/TankProfile.sol");
 const MockBEP20 = artifacts.require("./utils/MockBEP20.sol");
 const MockERC20 = artifacts.require("./utils/MockERC20.sol");
 const MockBunnies = artifacts.require("./utils/MockBunnies.sol");
@@ -20,7 +20,7 @@ const IFOPool = artifacts.require("cake-vault/contracts/IFOPool.sol");
 const REWARDS_START_BLOCK = 100;
 
 contract("IFO DeployerV3", ([alice, bob, carol, david, erin, frank, ...accounts]) => {
-  // PancakeProfile
+  // TankProfile
   const _totalInitSupply = parseEther("5000000"); // 50 CAKE
   const _numberCakeToReactivate = parseEther("5"); // 5 CAKE
   const _numberCakeToRegister = parseEther("5"); // 5 CAKE
@@ -56,7 +56,7 @@ contract("IFO DeployerV3", ([alice, bob, carol, david, erin, frank, ...accounts]
     mockIFO,
     mockOC,
     mockLP,
-    pancakeProfile,
+    tankProfile,
     deployer,
     ifopool,
     cake,
@@ -64,7 +64,7 @@ contract("IFO DeployerV3", ([alice, bob, carol, david, erin, frank, ...accounts]
     masterchef,
     rewardsStartBlock;
 
-  // Roles in PancakeProfile
+  // Roles in TankProfile
   let DEFAULT_ADMIN_ROLE, NFT_ROLE, POINT_ROLE;
   // Generic result variable
   let result;
@@ -86,8 +86,8 @@ contract("IFO DeployerV3", ([alice, bob, carol, david, erin, frank, ...accounts]
     // Deploy Mock Bunnies
     mockBunnies = await MockBunnies.new({ from: alice });
 
-    // Deploy Pancake Profile
-    pancakeProfile = await PancakeProfile.new(
+    // Deploy Tank Profile
+    tankProfile = await TankProfile.new(
       mockCake.address,
       _numberCakeToReactivate,
       _numberCakeToRegister,
@@ -125,26 +125,26 @@ contract("IFO DeployerV3", ([alice, bob, carol, david, erin, frank, ...accounts]
     await time.advanceBlockTo(515);
 
     // Assign the roles
-    DEFAULT_ADMIN_ROLE = await pancakeProfile.DEFAULT_ADMIN_ROLE();
-    NFT_ROLE = await pancakeProfile.NFT_ROLE();
-    POINT_ROLE = await pancakeProfile.POINT_ROLE();
+    DEFAULT_ADMIN_ROLE = await tankProfile.DEFAULT_ADMIN_ROLE();
+    NFT_ROLE = await tankProfile.NFT_ROLE();
+    POINT_ROLE = await tankProfile.POINT_ROLE();
   });
 
   describe("Initial contract parameters for all contracts", async () => {
-    it("PancakeProfile is correct", async () => {
-      assert.equal(await pancakeProfile.cakeToken(), mockCake.address);
-      assert.equal(String(await pancakeProfile.numberCakeToReactivate()), String(_numberCakeToReactivate));
-      assert.equal(String(await pancakeProfile.numberCakeToRegister()), String(_numberCakeToRegister));
-      assert.equal(String(await pancakeProfile.numberCakeToUpdate()), String(_numberCakeToUpdate));
+    it("TankProfile is correct", async () => {
+      assert.equal(await tankProfile.cakeToken(), mockCake.address);
+      assert.equal(String(await tankProfile.numberCakeToReactivate()), String(_numberCakeToReactivate));
+      assert.equal(String(await tankProfile.numberCakeToRegister()), String(_numberCakeToRegister));
+      assert.equal(String(await tankProfile.numberCakeToUpdate()), String(_numberCakeToUpdate));
 
-      assert.equal(await pancakeProfile.getRoleMemberCount(DEFAULT_ADMIN_ROLE), "1");
+      assert.equal(await tankProfile.getRoleMemberCount(DEFAULT_ADMIN_ROLE), "1");
     });
 
     it("Alice adds NFT and a team in the system", async () => {
-      await pancakeProfile.addNftAddress(mockBunnies.address, {
+      await tankProfile.addNftAddress(mockBunnies.address, {
         from: alice,
       });
-      await pancakeProfile.addTeam("The Testers", "ipfs://hash/team1.json", {
+      await tankProfile.addTeam("The Testers", "ipfs://hash/team1.json", {
         from: alice,
       });
     });
@@ -163,17 +163,17 @@ contract("IFO DeployerV3", ([alice, bob, carol, david, erin, frank, ...accounts]
         result = await mockBunnies.mint({ from: thisUser });
 
         // Approves the contract to receive his NFT
-        await mockBunnies.approve(pancakeProfile.address, i, {
+        await mockBunnies.approve(tankProfile.address, i, {
           from: thisUser,
         });
 
-        // Approves CAKE to be spent by PancakeProfile
-        await mockCake.approve(pancakeProfile.address, parseEther("100"), {
+        // Approves CAKE to be spent by TankProfile
+        await mockCake.approve(tankProfile.address, parseEther("100"), {
           from: thisUser,
         });
 
         // Creates the profile
-        await pancakeProfile.createProfile("1", mockBunnies.address, i, {
+        await tankProfile.createProfile("1", mockBunnies.address, i, {
           from: thisUser,
         });
         i++;
@@ -191,17 +191,17 @@ contract("IFO DeployerV3", ([alice, bob, carol, david, erin, frank, ...accounts]
         result = await mockBunnies.mint({ from: thisUser });
 
         // Approves the contract to receive his NFT
-        await mockBunnies.approve(pancakeProfile.address, i, {
+        await mockBunnies.approve(tankProfile.address, i, {
           from: thisUser,
         });
 
-        // Approves CAKE to be spent by PancakeProfile
-        await mockCake.approve(pancakeProfile.address, parseEther("100"), {
+        // Approves CAKE to be spent by TankProfile
+        await mockCake.approve(tankProfile.address, parseEther("100"), {
           from: thisUser,
         });
 
         // Creates the profile
-        await pancakeProfile.createProfile("1", mockBunnies.address, i, {
+        await tankProfile.createProfile("1", mockBunnies.address, i, {
           from: thisUser,
         });
         i++;
@@ -211,7 +211,7 @@ contract("IFO DeployerV3", ([alice, bob, carol, david, erin, frank, ...accounts]
 
   describe("IFO DeployerV3 #0 - Initial set up", async () => {
     it("The IFODeployerV3 is deployed and initialized", async () => {
-      deployer = await IFODeployerV3.new(pancakeProfile.address, {
+      deployer = await IFODeployerV3.new(tankProfile.address, {
         from: alice,
       });
     });
@@ -258,7 +258,7 @@ contract("IFO DeployerV3", ([alice, bob, carol, david, erin, frank, ...accounts]
       expectEvent(result, "NewStartAndEndBlocks", { startBlock: _startBlock, endBlock: _endBlock });
 
       // Grants point role to the IFO contract
-      await pancakeProfile.grantRole(POINT_ROLE, mockIFO.address);
+      await tankProfile.grantRole(POINT_ROLE, mockIFO.address);
     });
 
     it("Mock IFO is deployed without pools set", async () => {
@@ -726,7 +726,7 @@ contract("IFO DeployerV3", ([alice, bob, carol, david, erin, frank, ...accounts]
         pid: "0",
       });
 
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeProfile, "UserPointIncrease", {
+      expectEvent.inTransaction(result.receipt.transactionHash, tankProfile, "UserPointIncrease", {
         userAddress: bob,
         numberPoints: String(numberPoints),
         campaignId: String(campaignId),
@@ -771,7 +771,7 @@ contract("IFO DeployerV3", ([alice, bob, carol, david, erin, frank, ...accounts]
         pid: "0",
       });
 
-      expectEvent.inTransaction(result.receipt.transactionHash, pancakeProfile, "UserPointIncrease", {
+      expectEvent.inTransaction(result.receipt.transactionHash, tankProfile, "UserPointIncrease", {
         userAddress: carol,
         numberPoints: String(numberPoints),
         campaignId: String(campaignId),
@@ -811,7 +811,7 @@ contract("IFO DeployerV3", ([alice, bob, carol, david, erin, frank, ...accounts]
       });
 
       // Verify Bob has not collected points twice
-      expectEvent.notEmitted.inTransaction(result.receipt.transactionHash, pancakeProfile, "UserPointIncrease");
+      expectEvent.notEmitted.inTransaction(result.receipt.transactionHash, tankProfile, "UserPointIncrease");
 
       const newOCBalance = new BN(await mockOC.balanceOf(bob));
       const changeOCBalance = newOCBalance.sub(previousOCBalance);
@@ -855,7 +855,7 @@ contract("IFO DeployerV3", ([alice, bob, carol, david, erin, frank, ...accounts]
       });
 
       // Verify Carol has not collected points twice
-      expectEvent.notEmitted.inTransaction(result.receipt.transactionHash, pancakeProfile, "UserPointIncrease");
+      expectEvent.notEmitted.inTransaction(result.receipt.transactionHash, tankProfile, "UserPointIncrease");
 
       const newOCBalance = new BN(await mockOC.balanceOf(carol));
       const changeOCBalance = newOCBalance.sub(previousOCBalance);

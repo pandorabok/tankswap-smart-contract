@@ -1,6 +1,6 @@
 {
-    "name": "pancake-stable-swap",
-    "description": "Pancake Stable Swap",
+    "name": "tank-stable-swap",
+    "description": "Tank Stable Swap",
     "main": "index.js",
     "version": "1.0.0",
     "license": "MIT",

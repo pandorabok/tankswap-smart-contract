@@ -1,8 +1,8 @@
-# Pancake Prediction With Chainlink Oracle
+# Tank Prediction With Chainlink Oracle
 
 ## Description
 
-Pancakeswap Prediction with Chainlink Oracle
+Tankswap Prediction with Chainlink Oracle
 
 ## Documentation
 

@@ -15,8 +15,8 @@ const main = async () => {
       throw new Error("Missing addresses for Cake token");
     }
 
-    if (config.PancakeProfile[networkName] === ethers.constants.AddressZero) {
-      throw new Error("Missing addresses for Pancake Profile");
+    if (config.TankProfile[networkName] === ethers.constants.AddressZero) {
+      throw new Error("Missing addresses for Tank Profile");
     }
 
     if (config.Chainlink.LinkToken[networkName] === ethers.constants.AddressZero) {
@@ -32,25 +32,25 @@ const main = async () => {
     console.log("Compiled contracts...");
 
     // Deploy contracts.
-    const PancakeSquad = await ethers.getContractFactory("PancakeSquad");
-    const pancakeSquad = await PancakeSquad.deploy(
+    const TankSquad = await ethers.getContractFactory("TankSquad");
+    const tankSquad = await TankSquad.deploy(
       config.ERC721.Name[networkName],
       config.ERC721.Symbol[networkName],
       config.ERC721.Supply.Total[networkName]
     );
 
     // Wait for the contract to be deployed
-    await pancakeSquad.deployed();
-    console.log(`PancakeSquad to ${pancakeSquad.address}`);
+    await tankSquad.deployed();
+    console.log(`TankSquad to ${tankSquad.address}`);
 
     const NFTSale = await ethers.getContractFactory("NFTSale");
 
     const nftSale = await NFTSale.deploy(
-      pancakeSquad.address,
+      tankSquad.address,
       config.ERC721.Supply.Reserve[networkName],
       config.PricePerTicket[networkName],
       config.CakeToken[networkName],
-      config.PancakeProfile[networkName],
+      config.TankProfile[networkName],
       config.Operator[networkName],
       config.Chainlink.VRFCoordinator[networkName],
       config.Chainlink.LinkToken[networkName]
@@ -60,10 +60,10 @@ const main = async () => {
     await nftSale.deployed();
     console.log(`NFTSale to ${nftSale.address}`);
 
-    // Transfer ownership of PancakeSquad to NFTSale contract
-    let tx = await pancakeSquad.transferOwnership(nftSale.address);
+    // Transfer ownership of TankSquad to NFTSale contract
+    let tx = await tankSquad.transferOwnership(nftSale.address);
     await tx.wait();
-    console.log(`Ownership of PancakeSquad transferred to ${nftSale.address}`);
+    console.log(`Ownership of TankSquad transferred to ${nftSale.address}`);
 
     // Set fee and key hash for VRF
     tx = await nftSale.setFeeAndKeyHash(config.Chainlink.Fee[networkName], config.Chainlink.KeyHash[networkName]);

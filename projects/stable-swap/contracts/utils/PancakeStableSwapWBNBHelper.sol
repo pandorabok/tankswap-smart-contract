@@ -4,9 +4,9 @@ import "@openzeppelin-4.5.0/contracts/token/ERC20/IERC20.sol";
 import "@openzeppelin-4.5.0/contracts/token/ERC20/utils/SafeERC20.sol";
 import "@openzeppelin-4.5.0/contracts/access/Ownable.sol";
 import "../interfaces/IWBNB.sol";
-import "../interfaces/IPancakeStableSwap.sol";
+import "../interfaces/ITankStableSwap.sol";
 
-contract PancakeStableSwapWBNBHelper is Ownable {
+contract TankStableSwapWBNBHelper is Ownable {
     using SafeERC20 for IERC20;
 
     uint256 public constant N_COINS = 2;
@@ -32,7 +32,7 @@ contract PancakeStableSwapWBNBHelper is Ownable {
         emit UpdateWhitelist(_swap, _status);
     }
 
-    function initSwapPair(IPancakeStableSwap swap) internal {
+    function initSwapPair(ITankStableSwap swap) internal {
         address token0 = swap.coins(0);
         address token1 = swap.coins(1);
         address LPToken = swap.token();
@@ -43,7 +43,7 @@ contract PancakeStableSwapWBNBHelper is Ownable {
     }
 
     function add_liquidity(
-        IPancakeStableSwap swap,
+        ITankStableSwap swap,
         uint256[N_COINS] memory amounts,
         uint256 min_mint_amount
     ) external payable {
@@ -76,7 +76,7 @@ contract PancakeStableSwapWBNBHelper is Ownable {
     }
 
     function remove_liquidity(
-        IPancakeStableSwap swap,
+        ITankStableSwap swap,
         uint256 _amount,
         uint256[N_COINS] memory min_amounts
     ) external {

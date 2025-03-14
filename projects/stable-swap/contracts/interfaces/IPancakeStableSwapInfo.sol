@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.10;
 
-interface IPancakeStableSwapInfo {
+interface ITankStableSwapInfo {
     function get_dx(
         address _swap,
         uint256 i,

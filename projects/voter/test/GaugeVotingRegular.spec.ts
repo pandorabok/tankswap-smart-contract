@@ -17,11 +17,11 @@ contract("GaugeVoting Test", ([admin, user1, user2, user3, user4, user5, ...acco
 
   let V2Staker1 = "0x0000000000000000000000000000000000000001";
   let V2Staker2 = "0x0000000000000000000000000000000000000002";
-  let PancakePair1 = "0x0000000000000000000000000000000000000101";
-  let PancakePair2 = "0x0000000000000000000000000000000000000102";
-  let PancakePair3 = "0x0000000000000000000000000000000000000103";
-  let PancakePair4 = "0x0000000000000000000000000000000000000104";
-  let PancakePair5 = "0x0000000000000000000000000000000000000105";
+  let TankPair1 = "0x0000000000000000000000000000000000000101";
+  let TankPair2 = "0x0000000000000000000000000000000000000102";
+  let TankPair3 = "0x0000000000000000000000000000000000000103";
+  let TankPair4 = "0x0000000000000000000000000000000000000104";
+  let TankPair5 = "0x0000000000000000000000000000000000000105";
   let ALMWrapper1 = "0x0000000000000000000000000000000000000201";
   let ALMWrapper2 = "0x0000000000000000000000000000000000000202";
   let ALMWrapper3 = "0x0000000000000000000000000000000000000203";
@@ -127,23 +127,23 @@ contract("GaugeVoting Test", ([admin, user1, user2, user3, user4, user5, ...acco
         from: admin,
       });
       // V3 LP on Bsc
-      await voter.addGauge(PancakePair1, 1, 0, 12, MasterChefV3BscReceiver, 56, 100, 0, {
+      await voter.addGauge(TankPair1, 1, 0, 12, MasterChefV3BscReceiver, 56, 100, 0, {
         from: admin,
       });
       // Another V3 LP on Bsc
-      await voter.addGauge(PancakePair2, 1, 0, 13, MasterChefV3BscReceiver, 56, 100, 100, {
+      await voter.addGauge(TankPair2, 1, 0, 13, MasterChefV3BscReceiver, 56, 100, 100, {
         from: admin,
       });
       // V3 LP on Arb
-      await voter.addGauge(PancakePair3, 1, 0, 14, MasterChefV3CrossChainReceiver, 42161, 100, 0, {
+      await voter.addGauge(TankPair3, 1, 0, 14, MasterChefV3CrossChainReceiver, 42161, 100, 0, {
         from: admin,
       });
       // Another V3 LP on Arb
-      await voter.addGauge(PancakePair4, 1, 0, 15, MasterChefV3CrossChainReceiver, 42161, 100, 0, {
+      await voter.addGauge(TankPair4, 1, 0, 15, MasterChefV3CrossChainReceiver, 42161, 100, 0, {
         from: admin,
       });
       // V3 LP on Eth
-      await voter.addGauge(PancakePair5, 1, 0, 0, MasterChefV3CrossChainReceiver, 1, 100, 0, {
+      await voter.addGauge(TankPair5, 1, 0, 0, MasterChefV3CrossChainReceiver, 1, 100, 0, {
         from: admin,
       });
       // ALM Wrapper on Bsc
@@ -191,7 +191,7 @@ contract("GaugeVoting Test", ([admin, user1, user2, user3, user4, user5, ...acco
       //     from: user4
       // });
       await voter.voteForGaugeWeightsBulk(
-        [V2Staker1, V2Staker2, PancakePair1, PancakePair2, veCakePool],
+        [V2Staker1, V2Staker2, TankPair1, TankPair2, veCakePool],
         [1000, 1000, 1000, 3000, 4000],
         [56, 42161, 56, 56, 56],
         false,
@@ -225,79 +225,79 @@ contract("GaugeVoting Test", ([admin, user1, user2, user3, user4, user5, ...acco
 
     it("gauge3 start vote", async () => {
       // user2 vote
-      await voter.voteForGaugeWeights(PancakePair1, 1000, 56, false, false, {
+      await voter.voteForGaugeWeights(TankPair1, 1000, 56, false, false, {
         from: user2,
       });
       // user3 vote
-      await voter.voteForGaugeWeights(PancakePair1, 1000, 56, false, false, {
+      await voter.voteForGaugeWeights(TankPair1, 1000, 56, false, false, {
         from: user3,
       });
       // // user4 vote
-      // await voter.voteForGaugeWeights(PancakePair1, 1000, 56, false, false, {
+      // await voter.voteForGaugeWeights(TankPair1, 1000, 56, false, false, {
       //     from: user4
       // });
 
-      let weight3 = await voter.getGaugeWeight(PancakePair1, 56, false);
+      let weight3 = await voter.getGaugeWeight(TankPair1, 56, false);
       assert.equal(formatUnits(weight3.toString()), String("2315.3110231014955296"));
     });
 
     it("gauge4 start vote", async () => {
       // user2 vote
-      await voter.voteForGaugeWeights(PancakePair2, 1000, 56, false, false, {
+      await voter.voteForGaugeWeights(TankPair2, 1000, 56, false, false, {
         from: user2,
       });
       // user3 vote
-      await voter.voteForGaugeWeights(PancakePair2, 1000, 56, false, false, {
+      await voter.voteForGaugeWeights(TankPair2, 1000, 56, false, false, {
         from: user3,
       });
       // // user4 vote
-      // await voter.voteForGaugeWeights(PancakePair2, 3000, 56, false, false, {
+      // await voter.voteForGaugeWeights(TankPair2, 3000, 56, false, false, {
       //     from: user4
       // });
 
-      let weight4 = await voter.getGaugeWeight(PancakePair2, 56, false);
+      let weight4 = await voter.getGaugeWeight(TankPair2, 56, false);
       assert.equal(formatUnits(weight4.toString()), String("6812.9187141853270944"));
     });
 
     it("gauge5 start vote", async () => {
       // user2 vote
-      await voter.voteForGaugeWeights(PancakePair3, 1000, 42161, false, false, {
+      await voter.voteForGaugeWeights(TankPair3, 1000, 42161, false, false, {
         from: user2,
       });
       // user3 vote
-      await voter.voteForGaugeWeights(PancakePair3, 1000, 42161, false, false, {
+      await voter.voteForGaugeWeights(TankPair3, 1000, 42161, false, false, {
         from: user3,
       });
 
-      let weight5 = await voter.getGaugeWeight(PancakePair3, 42161, false);
+      let weight5 = await voter.getGaugeWeight(TankPair3, 42161, false);
       assert.equal(formatUnits(weight5.toString()), String("66.5071775596081728"));
     });
 
     it("gauge6 start vote", async () => {
       // user2 vote
-      await voter.voteForGaugeWeights(PancakePair4, 1000, 42161, false, false, {
+      await voter.voteForGaugeWeights(TankPair4, 1000, 42161, false, false, {
         from: user2,
       });
       // user3 vote
-      await voter.voteForGaugeWeights(PancakePair4, 1000, 42161, false, false, {
+      await voter.voteForGaugeWeights(TankPair4, 1000, 42161, false, false, {
         from: user3,
       });
 
-      let weight6 = await voter.getGaugeWeight(PancakePair4, 42161, false);
+      let weight6 = await voter.getGaugeWeight(TankPair4, 42161, false);
       assert.equal(formatUnits(weight6.toString()), String("66.5071775596081728"));
     });
 
     it("gauge7 start vote", async () => {
       // user2 vote
-      await voter.voteForGaugeWeights(PancakePair5, 1000, 1, false, false, {
+      await voter.voteForGaugeWeights(TankPair5, 1000, 1, false, false, {
         from: user2,
       });
       // user3 vote
-      await voter.voteForGaugeWeights(PancakePair5, 1000, 1, false, false, {
+      await voter.voteForGaugeWeights(TankPair5, 1000, 1, false, false, {
         from: user3,
       });
 
-      let weight7 = await voter.getGaugeWeight(PancakePair5, 1, false);
+      let weight7 = await voter.getGaugeWeight(TankPair5, 1, false);
       assert.equal(formatUnits(weight7.toString()), String("66.5071775596081728"));
     });
 
@@ -382,7 +382,7 @@ contract("GaugeVoting Test", ([admin, user1, user2, user3, user4, user5, ...acco
     //     assert.equal(formatUnits(weight1.toString()), String("2112.4402080994217376"));
     //
     //     // admin vote
-    //     await voter.voteFromAdminBulk([PancakePair1, PancakePair2, PancakePair3, PancakePair4, PancakePair5], [800, 800, 800, 800, 800], [adminEndTime, adminEndTime, adminEndTime, adminEndTime, adminEndTime], [56, 56, 42161, 42161, 1], {
+    //     await voter.voteFromAdminBulk([TankPair1, TankPair2, TankPair3, TankPair4, TankPair5], [800, 800, 800, 800, 800], [adminEndTime, adminEndTime, adminEndTime, adminEndTime, adminEndTime], [56, 56, 42161, 42161, 1], {
     //         from: admin
     //     });
     //
@@ -400,11 +400,11 @@ contract("GaugeVoting Test", ([admin, user1, user2, user3, user4, user5, ...acco
     // it("check the final results", async () => {
     //     let weight1 = await voter.getGaugeWeight(V2Staker1, 56, true);
     //     let weight2 = await voter.getGaugeWeight(V2Staker2, 42161, true);
-    //     let weight3 = await voter.getGaugeWeight(PancakePair1, 56, true);
-    //     let weight4 = await voter.getGaugeWeight(PancakePair2, 56, true);
-    //     let weight5 = await voter.getGaugeWeight(PancakePair3, 42161, true);
-    //     let weight6 = await voter.getGaugeWeight(PancakePair4, 42161, true);
-    //     let weight7 = await voter.getGaugeWeight(PancakePair5, 1, true);
+    //     let weight3 = await voter.getGaugeWeight(TankPair1, 56, true);
+    //     let weight4 = await voter.getGaugeWeight(TankPair2, 56, true);
+    //     let weight5 = await voter.getGaugeWeight(TankPair3, 42161, true);
+    //     let weight6 = await voter.getGaugeWeight(TankPair4, 42161, true);
+    //     let weight7 = await voter.getGaugeWeight(TankPair5, 1, true);
     //     let weight8 = await voter.getGaugeWeight(ALMWrapper1, 56, true);
     //     let weight9 = await voter.getGaugeWeight(ALMWrapper2, 1, true);
     //     let weight10 = await voter.getGaugeWeight(ALMWrapper3, 1, true);
@@ -431,16 +431,16 @@ contract("GaugeVoting Test", ([admin, user1, user2, user3, user4, user5, ...acco
     // });
     //
     // // it("update gauge info", async () => {
-    // //     await voter.updateGaugeInfo(PancakePair2, 13, MasterChefV3BscReceiver, 56, 100, 0, {
+    // //     await voter.updateGaugeInfo(TankPair2, 13, MasterChefV3BscReceiver, 56, 100, 0, {
     // //         from: admin
     // //     });
-    // //     let weight4 = await voter.getGaugeWeight(PancakePair2, 56, true);
+    // //     let weight4 = await voter.getGaugeWeight(TankPair2, 56, true);
     // //     assert.equal(String(weight4), String("7106151799211914512000"));
     // //
-    // //     await voter.updateGaugeInfo(PancakePair2, 13, MasterChefV3BscReceiver, 56, 100, 100, {
+    // //     await voter.updateGaugeInfo(TankPair2, 13, MasterChefV3BscReceiver, 56, 100, 100, {
     // //         from: admin
     // //     });
-    // //     let weight4_new = await voter.getGaugeWeight(PancakePair2, 56, true);
+    // //     let weight4_new = await voter.getGaugeWeight(TankPair2, 56, true);
     // //     assert.equal(String(weight4_new), String("148588072200612126144"));
     // // });
     //

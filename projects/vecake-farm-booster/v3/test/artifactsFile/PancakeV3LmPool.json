@@ -1,7 +1,7 @@
 {
   "_format": "hh-sol-artifact-1",
-  "contractName": "PancakeV3LmPool",
-  "sourceName": "contracts/PancakeV3LmPool.sol",
+  "contractName": "TankV3LmPool",
+  "sourceName": "contracts/TankV3LmPool.sol",
   "abi": [
     {
       "inputs": [],
@@ -221,7 +221,7 @@
       "name": "pool",
       "outputs": [
         {
-          "internalType": "contract IPancakeV3Pool",
+          "internalType": "contract ITankV3Pool",
           "name": "",
           "type": "address"
         }

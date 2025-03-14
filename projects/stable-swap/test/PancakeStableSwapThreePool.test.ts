@@ -5,18 +5,18 @@ import { parseEther } from "ethers/lib/utils";
 import { BigNumber } from "ethers";
 import { assert, expect } from "chai";
 
-const Factory = artifacts.require("PancakeStableSwapFactory");
-const StableSwapThreePool = artifacts.require("PancakeStableSwapThreePool");
-const LPToken = artifacts.require("PancakeStableSwapLP");
+const Factory = artifacts.require("TankStableSwapFactory");
+const StableSwapThreePool = artifacts.require("TankStableSwapThreePool");
+const LPToken = artifacts.require("TankStableSwapLP");
 const Token = artifacts.require("./test/Token.sol");
-const PancakeStableSwapInfo = artifacts.require("./utils/PancakeStableSwapInfo.sol");
-const PancakeStableSwapTwoPoolInfo = artifacts.require("./utils/PancakeStableSwapTwoPoolInfo.sol");
-const PancakeStableSwapThreePoolInfo = artifacts.require("./utils/PancakeStableSwapThreePoolInfo.sol");
-const PancakeStableSwapLPFactory = artifacts.require("PancakeStableSwapLPFactory.sol");
-const PancakeStableSwapTwoPoolDeployer = artifacts.require("PancakeStableSwapTwoPoolDeployer.sol");
-const PancakeStableSwapThreePoolDeployer = artifacts.require("PancakeStableSwapThreePoolDeployer.sol");
+const TankStableSwapInfo = artifacts.require("./utils/TankStableSwapInfo.sol");
+const TankStableSwapTwoPoolInfo = artifacts.require("./utils/TankStableSwapTwoPoolInfo.sol");
+const TankStableSwapThreePoolInfo = artifacts.require("./utils/TankStableSwapThreePoolInfo.sol");
+const TankStableSwapLPFactory = artifacts.require("TankStableSwapLPFactory.sol");
+const TankStableSwapTwoPoolDeployer = artifacts.require("TankStableSwapTwoPoolDeployer.sol");
+const TankStableSwapThreePoolDeployer = artifacts.require("TankStableSwapThreePoolDeployer.sol");
 
-contract("PancakeStableSwapThreePool", ([admin, user1, user2, admin2, user3, user4]) => {
+contract("TankStableSwapThreePool", ([admin, user1, user2, admin2, user3, user4]) => {
   let factory,
     swapDeployer,
     swapTriplePoolDeployer,
@@ -41,9 +41,9 @@ contract("PancakeStableSwapThreePool", ([admin, user1, user2, admin2, user3, use
   const Slippage_PRECISION = BigNumber.from(10000);
 
   beforeEach(async () => {
-    LPFactory = await PancakeStableSwapLPFactory.new({ from: admin });
-    swapDeployer = await PancakeStableSwapTwoPoolDeployer.new({ from: admin });
-    swapTriplePoolDeployer = await PancakeStableSwapThreePoolDeployer.new({ from: admin });
+    LPFactory = await TankStableSwapLPFactory.new({ from: admin });
+    swapDeployer = await TankStableSwapTwoPoolDeployer.new({ from: admin });
+    swapTriplePoolDeployer = await TankStableSwapThreePoolDeployer.new({ from: admin });
     factory = await Factory.new(LPFactory.address, swapDeployer.address, swapTriplePoolDeployer.address, {
       from: admin,
     });
@@ -68,9 +68,9 @@ contract("PancakeStableSwapThreePool", ([admin, user1, user2, admin2, user3, use
     token0 = await Token.at(info.token0);
     token1 = await Token.at(info.token1);
     token2 = await Token.at(info.token2);
-    threePoolInfoSC = await PancakeStableSwapThreePoolInfo.new({ from: admin });
-    twoPoolInfoSC = await PancakeStableSwapTwoPoolInfo.new({ from: admin });
-    poolInfoSC = await PancakeStableSwapInfo.new(twoPoolInfoSC.address, threePoolInfoSC.address, { from: admin });
+    threePoolInfoSC = await TankStableSwapThreePoolInfo.new({ from: admin });
+    twoPoolInfoSC = await TankStableSwapTwoPoolInfo.new({ from: admin });
+    poolInfoSC = await TankStableSwapInfo.new(twoPoolInfoSC.address, threePoolInfoSC.address, { from: admin });
   });
 
   describe("Triple Pool Pair Info", () => {

@@ -1,7 +1,7 @@
 {
   "_format": "hh-sol-artifact-1",
-  "contractName": "PancakeV3LmPoolDeployer",
-  "sourceName": "contracts/PancakeV3LmPoolDeployer.sol",
+  "contractName": "TankV3LmPoolDeployer",
+  "sourceName": "contracts/TankV3LmPoolDeployer.sol",
   "abi": [
     {
       "inputs": [

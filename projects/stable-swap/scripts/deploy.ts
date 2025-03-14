@@ -12,15 +12,15 @@ async function main() {
     await run("compile");
     console.log("Compiled contracts...");
 
-    const PancakeStableSwapFactory = await ethers.getContractFactory("PancakeStableSwapFactory");
-    const pancakeStableSwapFactory = await PancakeStableSwapFactory.deploy(
+    const TankStableSwapFactory = await ethers.getContractFactory("TankStableSwapFactory");
+    const tankStableSwapFactory = await TankStableSwapFactory.deploy(
       config.LPFactory[networkName],
       config.SwapTwoPoolDeployer[networkName],
       config.SwapThreePoolDeployer[networkName]
     );
-    await pancakeStableSwapFactory.deployed();
+    await tankStableSwapFactory.deployed();
 
-    console.log("pancakeStableSwapFactory deployed to:", pancakeStableSwapFactory.address);
+    console.log("tankStableSwapFactory deployed to:", tankStableSwapFactory.address);
   }
 }
 

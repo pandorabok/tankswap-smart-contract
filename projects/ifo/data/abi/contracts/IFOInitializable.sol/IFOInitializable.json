@@ -314,7 +314,7 @@
       },
       {
         "internalType": "address",
-        "name": "_pancakeProfileAddress",
+        "name": "_tankProfileAddress",
         "type": "address"
       },
       {
@@ -410,10 +410,10 @@
   },
   {
     "inputs": [],
-    "name": "pancakeProfile",
+    "name": "tankProfile",
     "outputs": [
       {
-        "internalType": "contract PancakeProfile",
+        "internalType": "contract TankProfile",
         "name": "",
         "type": "address"
       }

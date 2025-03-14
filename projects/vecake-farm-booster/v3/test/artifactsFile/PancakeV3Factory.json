@@ -1,7 +1,7 @@
 {
   "_format": "hh-sol-artifact-1",
-  "contractName": "PancakeV3Factory",
-  "sourceName": "contracts/PancakeV3Factory.sol",
+  "contractName": "TankV3Factory",
+  "sourceName": "contracts/TankV3Factory.sol",
   "abi": [
     {
       "inputs": [

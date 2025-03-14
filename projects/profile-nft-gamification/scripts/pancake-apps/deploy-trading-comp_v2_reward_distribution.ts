@@ -9,7 +9,7 @@ const main = async () => {
   const TradingCompV2RewardDistribution = await ethers.getContractFactory("TradingCompV2RewardDistribution");
 
   const tradingComp = await TradingCompV2RewardDistribution.deploy(
-    config.PancakeProfile[currentNetwork],
+    config.TankProfile[currentNetwork],
     config.BunnyMintingStation[currentNetwork],
     config.CakeToken[currentNetwork],
     config.LazioToken[currentNetwork],

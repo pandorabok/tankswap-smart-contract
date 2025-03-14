@@ -3,17 +3,17 @@
     "inputs": [
       {
         "internalType": "address",
-        "name": "_pancakeProfile",
+        "name": "_tankProfile",
         "type": "address"
       },
       {
         "internalType": "bool",
-        "name": "_pancakeProfileIsRequested",
+        "name": "_tankProfileIsRequested",
         "type": "bool"
       },
       {
         "internalType": "uint256",
-        "name": "_pancakeProfileThresholdPoints",
+        "name": "_tankProfileThresholdPoints",
         "type": "uint256"
       }
     ],
@@ -392,10 +392,10 @@
   },
   {
     "inputs": [],
-    "name": "pancakeProfile",
+    "name": "tankProfile",
     "outputs": [
       {
-        "internalType": "contract IPancakeProfile",
+        "internalType": "contract ITankProfile",
         "name": "",
         "type": "address"
       }
@@ -405,7 +405,7 @@
   },
   {
     "inputs": [],
-    "name": "pancakeProfileIsRequested",
+    "name": "tankProfileIsRequested",
     "outputs": [
       {
         "internalType": "bool",
@@ -418,7 +418,7 @@
   },
   {
     "inputs": [],
-    "name": "pancakeProfileThresholdPoints",
+    "name": "tankProfileThresholdPoints",
     "outputs": [
       {
         "internalType": "uint256",

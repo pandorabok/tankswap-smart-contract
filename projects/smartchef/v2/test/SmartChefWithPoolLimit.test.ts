@@ -10,7 +10,7 @@ const SmartChefFactory = artifacts.require("./SmartChefFactory");
 const SmartChefInitializable = artifacts.require("./SmartChefInitializable");
 const MockERC20 = artifacts.require("./test/MockERC20");
 const MockERC721 = artifacts.require("./test/MockERC721");
-const PancakeProfile = artifacts.require("./test/MockPancakeProfile");
+const TankProfile = artifacts.require("./test/MockTankProfile");
 
 contract("Smart Chef Pool Limit Per User", ([alice, bob, carol, david, erin, ...accounts]) => {
   let blockNumber;
@@ -22,7 +22,7 @@ contract("Smart Chef Pool Limit Per User", ([alice, bob, carol, david, erin, ...
   let rewardPerBlock = parseEther("10");
 
   // Contracts
-  let fakeCake, mockCAKE, mockPT, smartChef, smartChefFactory, mockPancakeBunnies, pancakeProfile;
+  let fakeCake, mockCAKE, mockPT, smartChef, smartChefFactory, mockTankBunnies, tankProfile;
   let DEFAULT_ADMIN_ROLE, NFT_ROLE, POINT_ROLE, SPECIAL_ROLE;
 
   // Generic result variable
@@ -46,21 +46,21 @@ contract("Smart Chef Pool Limit Per User", ([alice, bob, carol, david, erin, ...
 
     smartChefFactory = await SmartChefFactory.new({ from: alice });
 
-    // Pancake Bunnies / Profile setup
-    mockPancakeBunnies = await MockERC721.new("Pancake Bunnies", "PB", { from: alice });
-    pancakeProfile = await PancakeProfile.new(mockCAKE.address, parseEther("2"), parseEther("1"), parseEther("2"), {
+    // Tank Bunnies / Profile setup
+    mockTankBunnies = await MockERC721.new("Tank Bunnies", "PB", { from: alice });
+    tankProfile = await TankProfile.new(mockCAKE.address, parseEther("2"), parseEther("1"), parseEther("2"), {
       from: alice,
     });
 
-    await pancakeProfile.addTeam("1st Team", "Be a Chef!", { from: alice });
-    await pancakeProfile.addNftAddress(mockPancakeBunnies.address, { from: alice });
+    await tankProfile.addTeam("1st Team", "Be a Chef!", { from: alice });
+    await tankProfile.addNftAddress(mockTankBunnies.address, { from: alice });
 
-    DEFAULT_ADMIN_ROLE = await pancakeProfile.DEFAULT_ADMIN_ROLE();
-    NFT_ROLE = await pancakeProfile.NFT_ROLE();
-    POINT_ROLE = await pancakeProfile.POINT_ROLE();
-    SPECIAL_ROLE = await pancakeProfile.SPECIAL_ROLE();
+    DEFAULT_ADMIN_ROLE = await tankProfile.DEFAULT_ADMIN_ROLE();
+    NFT_ROLE = await tankProfile.NFT_ROLE();
+    POINT_ROLE = await tankProfile.POINT_ROLE();
+    SPECIAL_ROLE = await tankProfile.SPECIAL_ROLE();
 
-    result = await pancakeProfile.grantRole(POINT_ROLE, carol, {
+    result = await tankProfile.grantRole(POINT_ROLE, carol, {
       from: alice,
     });
 
@@ -81,7 +81,7 @@ contract("Smart Chef Pool Limit Per User", ([alice, bob, carol, david, erin, ...
         endBlock,
         poolLimitPerUser,
         numberBlocksForUserLimit,
-        pancakeProfile.address,
+        tankProfile.address,
         true,
         1000,
         alice
@@ -101,10 +101,10 @@ contract("Smart Chef Pool Limit Per User", ([alice, bob, carol, david, erin, ...
       await mockCAKE.approve(smartChef.address, parseEther("1000"), {
         from: bob,
       });
-      await mockPancakeBunnies.mint({ from: bob });
-      await mockPancakeBunnies.setApprovalForAll(pancakeProfile.address, true, { from: bob });
-      await mockCAKE.approve(pancakeProfile.address, constants.MAX_UINT256, { from: bob });
-      await pancakeProfile.createProfile("1", mockPancakeBunnies.address, "0", { from: bob });
+      await mockTankBunnies.mint({ from: bob });
+      await mockTankBunnies.setApprovalForAll(tankProfile.address, true, { from: bob });
+      await mockCAKE.approve(tankProfile.address, constants.MAX_UINT256, { from: bob });
+      await tankProfile.createProfile("1", mockTankBunnies.address, "0", { from: bob });
       await expectRevert(
         smartChef.deposit(parseEther("0"), { from: bob }),
         "Deposit: User is not get enough user points"
@@ -113,14 +113,14 @@ contract("Smart Chef Pool Limit Per User", ([alice, bob, carol, david, erin, ...
     });
 
     it("User deposit after increase some user points", async () => {
-      await pancakeProfile.increaseUserPoints(bob, 1000, 1, { from: carol });
+      await tankProfile.increaseUserPoints(bob, 1000, 1, { from: carol });
 
       result = await smartChef.deposit(parseEther("100"), { from: bob });
       expectEvent(result, "Deposit", { user: bob, amount: String(parseEther("100")) });
     });
 
     it("User deposit after remove some user points and it is not enough for threshold", async () => {
-      await pancakeProfile.removeUserPoints(bob, 200, { from: carol });
+      await tankProfile.removeUserPoints(bob, 200, { from: carol });
 
       await time.advanceBlockTo(startBlock.add(new BN(25)));
 

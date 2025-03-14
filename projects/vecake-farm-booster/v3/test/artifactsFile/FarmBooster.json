@@ -312,10 +312,10 @@
     },
     {
       "inputs": [],
-      "name": "PancakeV3Factory",
+      "name": "TankV3Factory",
       "outputs": [
         {
-          "internalType": "contract IPancakeV3Factory",
+          "internalType": "contract ITankV3Factory",
           "name": "",
           "type": "address"
         }

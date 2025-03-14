@@ -1,10 +1,10 @@
 {
   "name": "vecake-farm-booster-v3",
   "version": "1.0.0",
-  "description": "Pancake vecake farm booster v3",
+  "description": "Tank vecake farm booster v3",
   "private": true,
   "repository": "",
-  "author": "PancakeSwap",
+  "author": "TankSwap",
   "license": "MIT",
   "scripts": {
     "format:check": "prettier --check './**/*.{js,ts,sol}'",

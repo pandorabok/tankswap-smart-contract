@@ -3,7 +3,7 @@
     "inputs": [
       {
         "internalType": "address",
-        "name": "_pancakeBunniesAddress",
+        "name": "_tankBunniesAddress",
         "type": "address"
       }
     ],
@@ -121,10 +121,10 @@
   },
   {
     "inputs": [],
-    "name": "pancakeBunnies",
+    "name": "tankBunnies",
     "outputs": [
       {
-        "internalType": "contract IPancakeBunnies",
+        "internalType": "contract ITankBunnies",
         "name": "",
         "type": "address"
       }

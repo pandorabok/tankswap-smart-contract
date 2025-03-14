@@ -27,8 +27,8 @@ const main = async () => {
   await bunnyMintingFarm.deployed();
   console.log("BunnyMintingFarm deployed to:", bunnyMintingFarm.address);
 
-  const pancakeBunniesAddress = await bunnyMintingFarm.pancakeBunnies();
-  console.log("PancakeBunnies deployed to:", pancakeBunniesAddress);
+  const tankBunniesAddress = await bunnyMintingFarm.tankBunnies();
+  console.log("TankBunnies deployed to:", tankBunniesAddress);
 };
 
 main()

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.9;
 
-interface IPancakeV3Factory {
+interface ITankV3Factory {
     function getPool(
         address tokenA,
         address tokenB,

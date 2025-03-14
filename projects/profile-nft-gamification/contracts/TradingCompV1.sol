@@ -6,7 +6,7 @@ import "@openzeppelin/contracts/access/Ownable.sol";
 import "bsc-library/contracts/IBEP20.sol";
 import "bsc-library/contracts/SafeBEP20.sol";
 
-import "./interfaces/IPancakeProfile.sol";
+import "./interfaces/ITankProfile.sol";
 import "./BunnyMintingStation.sol";
 
 /** @title TradingCompV1.
@@ -18,7 +18,7 @@ contract TradingCompV1 is Ownable {
 
     BunnyMintingStation public bunnyMintingStation;
     IBEP20 public cakeToken;
-    IPancakeProfile public pancakeProfile;
+    ITankProfile public tankProfile;
 
     uint256 public constant numberTeams = 3;
 
@@ -61,16 +61,16 @@ contract TradingCompV1 is Ownable {
 
     /**
      * @notice It initializes the contract.
-     * @param _pancakeProfileAddress: PancakeProfile address
+     * @param _tankProfileAddress: TankProfile address
      * @param _bunnyStationAddress: BunnyMintingStation address
      * @param _cakeTokenAddress: the address of the CAKE token
      */
     constructor(
-        address _pancakeProfileAddress,
+        address _tankProfileAddress,
         address _bunnyStationAddress,
         address _cakeTokenAddress
     ) public {
-        pancakeProfile = IPancakeProfile(_pancakeProfileAddress);
+        tankProfile = ITankProfile(_tankProfileAddress);
         bunnyMintingStation = BunnyMintingStation(_bunnyStationAddress);
         cakeToken = IBEP20(_cakeTokenAddress);
         currentStatus = CompetitionStatus.Registration;
@@ -103,7 +103,7 @@ contract TradingCompV1 is Ownable {
         }
 
         // User collects points
-        pancakeProfile.increaseUserPoints(
+        tankProfile.increaseUserPoints(
             senderAddress,
             userRewards.pointUsers[userRewardGroup],
             userRewards.userCampaignId[userRewardGroup]
@@ -112,7 +112,7 @@ contract TradingCompV1 is Ownable {
 
     /**
      * @notice It allows users to register for trading competition
-     * @dev Only callable if the user has an active PancakeProfile.
+     * @dev Only callable if the user has an active TankProfile.
      */
     function register() external {
         address senderAddress = _msgSender();
@@ -127,7 +127,7 @@ contract TradingCompV1 is Ownable {
         uint256 userTeamId;
         bool isUserActive;
 
-        (, , userTeamId, , , isUserActive) = pancakeProfile.getUserProfile(senderAddress);
+        (, , userTeamId, , , isUserActive) = tankProfile.getUserProfile(senderAddress);
 
         require(isUserActive, "NOT_ACTIVE");
 

@@ -720,7 +720,7 @@
           "type": "bytes"
         }
       ],
-      "name": "pancakeV3MintCallback",
+      "name": "tankV3MintCallback",
       "outputs": [],
       "stateMutability": "nonpayable",
       "type": "function"

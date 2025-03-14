@@ -3,7 +3,7 @@
     "inputs": [
       {
         "internalType": "address",
-        "name": "_pancakeSquad",
+        "name": "_tankSquad",
         "type": "address"
       },
       {
@@ -23,7 +23,7 @@
       },
       {
         "internalType": "address",
-        "name": "_pancakeProfile",
+        "name": "_tankProfile",
         "type": "address"
       },
       {
@@ -334,7 +334,7 @@
         "type": "address"
       }
     ],
-    "name": "changeOwnershipPancakeSquad",
+    "name": "changeOwnershipTankSquad",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -556,10 +556,10 @@
   },
   {
     "inputs": [],
-    "name": "pancakeProfile",
+    "name": "tankProfile",
     "outputs": [
       {
-        "internalType": "contract IPancakeProfile",
+        "internalType": "contract ITankProfile",
         "name": "",
         "type": "address"
       }
@@ -569,10 +569,10 @@
   },
   {
     "inputs": [],
-    "name": "pancakeSquad",
+    "name": "tankSquad",
     "outputs": [
       {
-        "internalType": "contract PancakeSquad",
+        "internalType": "contract TankSquad",
         "name": "",
         "type": "address"
       }

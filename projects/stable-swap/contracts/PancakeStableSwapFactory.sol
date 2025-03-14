@@ -2,12 +2,12 @@
 pragma solidity ^0.8.10;
 
 import "@openzeppelin-4.5.0/contracts/access/Ownable.sol";
-import "./interfaces/IPancakeStableSwap.sol";
-import "./interfaces/IPancakeStableSwapLP.sol";
-import "./interfaces/IPancakeStableSwapDeployer.sol";
-import "./interfaces/IPancakeStableSwapLPFactory.sol";
+import "./interfaces/ITankStableSwap.sol";
+import "./interfaces/ITankStableSwapLP.sol";
+import "./interfaces/ITankStableSwapDeployer.sol";
+import "./interfaces/ITankStableSwapLPFactory.sol";
 
-contract PancakeStableSwapFactory is Ownable {
+contract TankStableSwapFactory is Ownable {
     struct StableSwapPairInfo {
         address swapContract;
         address token0;
@@ -27,9 +27,9 @@ contract PancakeStableSwapFactory is Ownable {
     mapping(address => mapping(address => StableSwapThreePoolPairInfo)) threePoolInfo;
     mapping(uint256 => address) public swapPairContract;
 
-    IPancakeStableSwapLPFactory public immutable LPFactory;
-    IPancakeStableSwapDeployer public immutable SwapTwoPoolDeployer;
-    IPancakeStableSwapDeployer public immutable SwapThreePoolDeployer;
+    ITankStableSwapLPFactory public immutable LPFactory;
+    ITankStableSwapDeployer public immutable SwapTwoPoolDeployer;
+    ITankStableSwapDeployer public immutable SwapThreePoolDeployer;
 
     address constant ZEROADDRESS = address(0);
 
@@ -44,9 +44,9 @@ contract PancakeStableSwapFactory is Ownable {
      * _SwapThreePoolDeployer: Swap three pool deployer
      */
     constructor(
-        IPancakeStableSwapLPFactory _LPFactory,
-        IPancakeStableSwapDeployer _SwapTwoPoolDeployer,
-        IPancakeStableSwapDeployer _SwapThreePoolDeployer
+        ITankStableSwapLPFactory _LPFactory,
+        ITankStableSwapDeployer _SwapTwoPoolDeployer,
+        ITankStableSwapDeployer _SwapThreePoolDeployer
     ) {
         LPFactory = _LPFactory;
         SwapTwoPoolDeployer = _SwapTwoPoolDeployer;
@@ -111,7 +111,7 @@ contract PancakeStableSwapFactory is Ownable {
         (address t0, address t1) = sortTokens(_tokenA, _tokenB);
         address LP = LPFactory.createSwapLP(t0, t1, ZEROADDRESS, address(this));
         address swapContract = SwapTwoPoolDeployer.createSwapPair(t0, t1, _A, _fee, _admin_fee, msg.sender, LP);
-        IPancakeStableSwapLP(LP).setMinter(swapContract);
+        ITankStableSwapLP(LP).setMinter(swapContract);
         addPairInfoInternal(swapContract, t0, t1, ZEROADDRESS, LP);
     }
 
@@ -144,7 +144,7 @@ contract PancakeStableSwapFactory is Ownable {
         (address t0, address t1, address t2) = sortTokens(_tokenA, _tokenB, _tokenC);
         address LP = LPFactory.createSwapLP(t0, t1, t2, address(this));
         address swapContract = SwapThreePoolDeployer.createSwapPair(t0, t1, t2, _A, _fee, _admin_fee, msg.sender, LP);
-        IPancakeStableSwapLP(LP).setMinter(swapContract);
+        ITankStableSwapLP(LP).setMinter(swapContract);
         addPairInfoInternal(swapContract, t0, t1, t2, LP);
     }
 
@@ -182,7 +182,7 @@ contract PancakeStableSwapFactory is Ownable {
     }
 
     function addPairInfo(address _swapContract) external onlyOwner {
-        IPancakeStableSwap swap = IPancakeStableSwap(_swapContract);
+        ITankStableSwap swap = ITankStableSwap(_swapContract);
         uint256 N_COINS = swap.N_COINS();
         if (N_COINS == 2) {
             addPairInfoInternal(_swapContract, swap.coins(0), swap.coins(1), ZEROADDRESS, swap.token());

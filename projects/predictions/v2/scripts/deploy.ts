@@ -24,8 +24,8 @@ const main = async () => {
     console.log("Compiled contracts...");
 
     // Deploy contracts.
-    const PancakePrediction = await ethers.getContractFactory("PancakePredictionV2");
-    const contract = await PancakePrediction.deploy(
+    const TankPrediction = await ethers.getContractFactory("TankPredictionV2");
+    const contract = await TankPrediction.deploy(
       config.Address.Oracle[networkName],
       config.Address.Admin[networkName],
       config.Address.Operator[networkName],

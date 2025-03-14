@@ -1,8 +1,8 @@
-# Pancake Cake Vault
+# Tank Cake Vault
 
 ## Description
 
-Pancakeswap Cake Vault for the CAKE token from the MasterChef.
+Tankswap Cake Vault for the CAKE token from the MasterChef.
 
 ## Deployment
 

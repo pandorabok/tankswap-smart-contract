@@ -1,5 +1,5 @@
 {
-  "extends": "@pancakeswap/eslint-config-pancake",
+  "extends": "@tankswap/eslint-config-tank",
   "rules": {
     "import/no-extraneous-dependencies": 0
   }
