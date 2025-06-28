@@ -46,3 +46,4 @@ export default {
   pointCenterIFO: {
     56: "0x3C6919b132462C1FEc572c6300E83191f4F0012a",
     97: "0xd2Ac1B1728Bb1C11ae02AB6e75B76Ae41A2997e3",
+  },
