@@ -37,3 +37,7 @@ export default {
   },
   bunnyMintingStation: {
     56: "0x78c2d17edb8a34fa00dd602994f16964d3fb4bab",
+    97: "0x95bdc68b0e8977e1c99caa06c6397dec59694387",
+  },
+  claimRefund: {
+    56: "0xE7e53A7e9E3Cf6b840f167eF69519175c497e149",
