@@ -36,3 +36,4 @@ export default {
     97: "0x707CBF373175fdB601D34eeBF2Cf665d08f01148",
   },
   bunnyMintingStation: {
+    56: "0x78c2d17edb8a34fa00dd602994f16964d3fb4bab",
