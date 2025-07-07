@@ -31,3 +31,8 @@ export default {
     56: "0xDf7952B35f24aCF7fC0487D01c8d5690a60DBa07",
     97: "0x60935F36e4631F73f0f407e68642144e07aC7f5E",
   },
+  bunnyFactoryV3: {
+    56: "0xfa249Caa1D16f75fa159F7DFBAc0cC5EaB48CeFf",
+    97: "0x707CBF373175fdB601D34eeBF2Cf665d08f01148",
+  },
+  bunnyMintingStation: {
